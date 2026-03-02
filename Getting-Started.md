@@ -1,0 +1,142 @@
+## Prerequisites
+
+1. **EmuLnk app** installed on your Android device.
+2. **A patched emulator** on the same device:
+   - **RetroArch-LNK** — for GB, GBC, GBA, NES, SNES, Genesis, PS1, N64
+   - **Dolphin-LNK** — for GameCube and Wii
+   - **PPSSPP-LNK** — for PSP
+3. Both apps must be on the same device (communication is via `localhost` UDP).
+
+## Folder Structure
+
+EmuLnk stores its data under `Documents/EmuLink/` on your device:
+
+```
+Documents/EmuLink/
+  consoles.json          # System definitions (auto-downloaded)
+  profiles/
+    SM.json              # Super Metroid profile
+    GE.json              # GoldenEye profile
+    ...
+  themes/
+    MetroidVisor/
+      theme.json         # Theme metadata & settings
+      index.html         # Entry point
+      style.css           # (optional)
+      app.js              # (optional)
+      preview.png         # (optional, for catalog)
+      ...
+    GoldenEyeHUD/
+      ...
+  saves/
+    MetroidVisor.json    # Persisted theme settings
+```
+
+Profiles and themes are downloaded from the [emulnk-repo](https://github.com/EmuLnk/emulnk-repo) catalog. You can also place custom files directly in these folders.
+
+## Running a Theme
+
+1. Open the emulator and load a game.
+2. Open EmuLnk — it auto-detects the running game.
+3. Select a theme from the catalog (or your local themes).
+4. The theme renders as an overlay on your screen.
+
+## Dev Mode
+
+Dev mode lets you develop themes on your PC and hot-reload them on your phone.
+
+### Setup
+
+1. In EmuLnk settings, enable **Dev Mode**.
+2. Set the **Dev Server URL** to your PC's IP and port (e.g. `http://192.168.1.100:5500`).
+3. On your PC, serve the `emulnk-repo` directory:
+   ```bash
+   cd emulnk-repo
+   python -m http.server 5500
+   ```
+4. Select a theme in the app — it loads from your PC instead of local storage.
+
+### Hot Reload
+
+In dev mode, the WebView polls the server every 1 second. When it detects a file change (via `Last-Modified` or `Content-Length` headers), the page auto-reloads.
+
+### Debug Console
+
+JavaScript `console.log()` output is captured and shown in the app's debug log. The `emulink.log()` bridge method also writes to this log.
+
+In debug builds, Chrome DevTools remote debugging is enabled — connect via `chrome://inspect` on your PC.
+
+## Your First Theme
+
+Create a minimal theme to verify everything works.
+
+### 1. Create `theme.json`
+
+```json
+{
+  "id": "MyFirstTheme",
+  "targetProfileId": "SM",
+  "targetConsole": "SNES",
+  "meta": {
+    "name": "My First Theme",
+    "author": "You",
+    "version": "1.0.0",
+    "description": "A minimal test theme.",
+    "minAppVersion": 1
+  },
+  "hideOverlay": false,
+  "settings": []
+}
+```
+
+### 2. Create `index.html`
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: #121212;
+      color: white;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    #status { font-size: 24px; }
+  </style>
+</head>
+<body>
+  <div id="status">Waiting for data...</div>
+  <script>
+    function updateData(base64Data, isInitial) {
+      var json = atob(base64Data);
+      var data = JSON.parse(json);
+
+      if (data.isConnected) {
+        document.getElementById('status').textContent =
+          'Connected! Energy: ' + (data.values.energy || '?');
+      } else {
+        document.getElementById('status').textContent = 'Disconnected';
+      }
+    }
+
+    function onGameClosed() {
+      document.getElementById('status').textContent = 'Game closed';
+    }
+  </script>
+</body>
+</html>
+```
+
+### 3. Deploy
+
+- **Dev mode:** Place the folder at `emulnk-repo/themes/MyFirstTheme/` on your PC and start the HTTP server.
+- **Local:** Copy the `MyFirstTheme/` folder to `Documents/EmuLink/themes/` on your device.
+
+Load Super Metroid in RetroArch-LNK, open EmuLnk, and select your theme.
