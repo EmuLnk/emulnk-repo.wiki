@@ -1,10 +1,10 @@
-EmuLnk is a companion app for retro game emulators. It reads live game memory over UDP and renders real-time HTML themes on your phone — HUDs, maps, trackers, and tools that enhance gameplay without modifying the game.
+EmuLnk is a companion app for retro game emulators. It reads live game memory over UDP and renders real-time HTML themes on your phone: HUDs, maps, trackers, and tools that enhance gameplay without modifying the game.
 
 ## How It Works
 
 1. A patched emulator (RetroArch-LNK or Dolphin-LNK) exposes game memory via a UDP binary protocol.
 2. The EmuLnk app detects the running game, loads a **profile** (address map), and polls memory at 5 Hz.
-3. A **theme** (HTML/CSS/JS running in a WebView) receives the data and renders it.
+3. A **theme** (HTML/CSS/JS running in a WebView) receives the data and renders it, either as a full-screen dashboard on a second screen, or as floating overlay widgets on top of the game.
 
 Themes can also write back to game memory, execute macros, play sounds, and vibrate the device.
 
@@ -26,12 +26,12 @@ Themes can also write back to game memory, execute macros, play sounds, and vibr
 
 ## Wiki Pages
 
-- **[[Getting Started]]** — Install, configure, and run your first theme
-- **[[Theme Format]]** — `theme.json` schema and file structure
-- **[[Theme API]]** — The `updateData()` / `onGameClosed()` contract
-- **[[Bridge Methods]]** — JavaScript bridge reference (`emulink.*`)
-- **[[Profile Format]]** — Profile JSON schema, data types, pointers, formulas, macros
-- **[[Consoles and Detection]]** — `consoles.json` and game identification
-- **[[Platform Quirks]]** — Per-system memory layout notes for profile authors
-- **[[WebView and CSS Guide]]** — Android WebView constraints and CSS patterns
-- **[[Contributing]]** — How to submit themes and profiles
+- **[[Getting Started]]**:Install, configure, and run your first theme
+- **[[Theme Format]]**:`theme.json` schema and file structure
+- **[[Theme API]]**:The `updateData()` / `onGameClosed()` contract
+- **[[Bridge Methods]]**:JavaScript bridge reference (`emulink.*`)
+- **[[Profile Format]]**:Profile JSON schema, data types, pointers, formulas, macros
+- **[[Consoles and Detection]]**:`consoles.json` and game identification
+- **[[Platform Quirks]]**:Per-system memory layout notes for profile authors
+- **[[WebView and CSS Guide]]**:Android WebView constraints and CSS patterns
+- **[[Contributing]]**:How to submit themes and profiles

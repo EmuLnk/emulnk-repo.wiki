@@ -134,4 +134,4 @@ function onGameClosed() {
 
 - `updateData` is called at ~5 Hz (every 200ms polling interval).
 - On page load, the app calls `updateData` with `isInitial = true`. If the function isn't defined yet (script still loading), the app retries after 300ms.
-- Keep your `updateData` handler fast. Avoid heavy DOM manipulation on every call — diff against previous values and only update what changed.
+- Keep your `updateData` handler fast. Avoid heavy DOM manipulation on every call. Diff against previous values and only update what changed.

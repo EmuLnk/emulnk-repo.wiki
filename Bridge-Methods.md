@@ -1,5 +1,8 @@
 The `emulink` JavaScript object is injected into the WebView and provides methods for themes to interact with the emulator and the app.
 
+> **Overlay Widgets:** Overlay widgets use a lightweight bridge. Available: `write()`, `writeVar()`, `runMacro()`, `vibrate()`, `playSound()`, `log()`.
+> Not available in overlays: `save()`, `exit()`, `openSettings()`.
+
 ## Memory Write
 
 ### emulink.write(address, size, value)
@@ -39,7 +42,7 @@ emulink.writeVar("energy", 1499);
 
 ### emulink.runMacro(macroId)
 
-Executes a named macro from the active profile. Macros are multi-step write sequences with optional delays — useful for cheat codes, item spawning, or multi-address modifications that must happen in order.
+Executes a named macro from the active profile. Macros are multi-step write sequences with optional delays, useful for cheat codes, item spawning, or multi-address modifications that must happen in order.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -84,7 +87,7 @@ emulink.playSound("alert.mp3");
 
 In dev mode, sound files are fetched from the dev server over HTTP. In normal mode, they're loaded from the local theme directory.
 
-Path traversal is blocked — file names containing `..` or `/` prefixes are rejected.
+Path traversal is blocked. File names containing `..` or `/` prefixes are rejected.
 
 ## Settings & UI
 
@@ -135,14 +138,14 @@ Standard `console.log()` output is also captured and shown in the debug log with
 
 ## Summary Table
 
-| Method | Rate Limit | Description |
-|--------|-----------|-------------|
-| `write(addr, size, val)` | 30/sec | Direct memory write |
-| `writeVar(varId, val)` | 30/sec (shared) | Write to named data point |
-| `runMacro(macroId)` | None | Execute macro sequence |
-| `vibrate(ms)` | 50ms interval | Haptic feedback |
-| `playSound(file)` | 200ms interval | Play audio file |
-| `save(key, val)` | None | Persist setting |
-| `log(msg)` | None | Debug log |
-| `exit()` | None | Close theme |
-| `openSettings()` | None | Show settings dialog |
+| Method | Rate Limit | Overlay | Description |
+|--------|-----------|---------|-------------|
+| `write(addr, size, val)` | 30/sec | ✓ | Direct memory write |
+| `writeVar(varId, val)` | 30/sec (shared) | ✓ | Write to named data point |
+| `runMacro(macroId)` | None | ✓ | Execute macro sequence |
+| `vibrate(ms)` | 50ms interval | ✓ | Haptic feedback |
+| `playSound(file)` | 200ms interval | ✓ | Play audio file |
+| `save(key, val)` | None | ✗ | Persist setting |
+| `log(msg)` | None | ✓ | Debug log |
+| `exit()` | None | ✗ | Close theme |
+| `openSettings()` | None | ✗ | Show settings dialog |

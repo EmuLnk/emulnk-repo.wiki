@@ -2,9 +2,9 @@
 
 1. **EmuLnk app** installed on your Android device.
 2. **A patched emulator** on the same device:
-   - **RetroArch-LNK** — for GB, GBC, GBA, NES, SNES, Genesis, PS1, N64
-   - **Dolphin-LNK** — for GameCube and Wii
-   - **PPSSPP-LNK** — for PSP
+   - **RetroArch-LNK**: for GB, GBC, GBA, NES, SNES, Genesis, PS1, N64
+   - **Dolphin-LNK**: for GameCube and Wii
+   - **PPSSPP-LNK**: for PSP
 3. Both apps must be on the same device (communication is via `localhost` UDP).
 
 ## Folder Structure
@@ -37,9 +37,16 @@ Profiles and themes are downloaded from the [emulnk-repo](https://github.com/Emu
 ## Running a Theme
 
 1. Open the emulator and load a game.
-2. Open EmuLnk — it auto-detects the running game.
+2. Open EmuLnk. It auto-detects the running game.
 3. Select a theme from the catalog (or your local themes).
-4. The theme renders as an overlay on your screen.
+4. The theme renders on your screen.
+
+EmuLnk supports three theme types:
+- **Theme**: Full-screen dashboard on the second screen.
+- **Overlay**: Floating widgets on top of the game.
+- **Bundle**: Both a dashboard theme and overlay widgets in one package.
+
+Overlay themes require the "Draw over other apps" permission (prompted during onboarding or when first launching an overlay).
 
 ## Dev Mode
 
@@ -54,7 +61,7 @@ Dev mode lets you develop themes on your PC and hot-reload them on your phone.
    cd emulnk-repo
    python -m http.server 5500
    ```
-4. Select a theme in the app — it loads from your PC instead of local storage.
+4. Select a theme in the app. It loads from your PC instead of local storage.
 
 ### Hot Reload
 
@@ -64,7 +71,7 @@ In dev mode, the WebView polls the server every 1 second. When it detects a file
 
 JavaScript `console.log()` output is captured and shown in the app's debug log. The `emulink.log()` bridge method also writes to this log.
 
-In debug builds, Chrome DevTools remote debugging is enabled — connect via `chrome://inspect` on your PC.
+In debug builds, Chrome DevTools remote debugging is enabled. Connect via `chrome://inspect` on your PC.
 
 ## Your First Theme
 

@@ -4,12 +4,12 @@ A theme is a folder containing at minimum `theme.json` and `index.html`.
 
 ```
 MyTheme/
-  theme.json       # Required — metadata, target profile, settings
-  index.html       # Required — entry point loaded in WebView
+  theme.json       # Required: metadata, target profile, settings
+  index.html       # Required: entry point loaded in WebView
   style.css        # Optional
   app.js           # Optional
-  preview.png      # Optional — shown in the theme catalog
-  sounds/          # Optional — audio files for emulink.playSound()
+  preview.png      # Optional: shown in the theme catalog
+  sounds/          # Optional: audio files for emulink.playSound()
   images/          # Optional
 ```
 
@@ -63,8 +63,109 @@ MyTheme/
 | `targetProfileId` | string | Yes | Profile ID this theme reads data from (e.g. `"SM"`, `"GE"`). |
 | `targetConsole` | string | Yes | Console ID from `consoles.json` (e.g. `"SNES"`, `"N64"`). |
 | `meta` | object | Yes | Display metadata for the catalog. |
+| `type` | string | No | `"theme"`, `"overlay"`, or `"bundle"`. Defaults to `"theme"`. |
 | `hideOverlay` | boolean | No | If `true`, hides the app's floating control overlay. Default `false`. |
 | `settings` | array | No | User-configurable settings shown in the settings dialog. |
+| `widgets` | array | For overlay/bundle | Widget definitions for floating overlay panels. |
+
+### Theme Types
+
+EmuLnk supports three theme types, controlled by the `type` field:
+
+- **`theme`** (default): A full-screen dashboard rendered on the second screen. This is the standard theme type. If `type` is omitted, the theme is treated as a regular full-screen theme.
+- **`overlay`**: Floating widgets rendered on top of the game on the primary screen. Overlay themes must define a `widgets` array. They do not use `index.html` as an entry point; each widget has its own HTML file.
+- **`bundle`**: Combines a full-screen dashboard theme (`index.html`) with floating overlay widgets (`widgets` array). The dashboard renders on the second screen while widgets float over the game.
+
+### Widget Config
+
+Overlay and bundle themes define their floating widgets in the `widgets` array. Each entry describes a single draggable panel:
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | Yes | Unique widget identifier. |
+| `label` | string | Yes | Display name shown in edit mode. |
+| `src` | string | Yes | HTML file path relative to the theme folder. |
+| `defaultWidth` | int | Yes | Default width in dp. |
+| `defaultHeight` | int | Yes | Default height in dp. |
+| `defaultX` | int | No | Default X position (default: `0`). |
+| `defaultY` | int | No | Default Y position (default: `0`). |
+| `resizable` | boolean | No | Whether the user can resize the widget (default: `true`). |
+| `transparent` | boolean | No | Transparent WebView background (default: `true`). |
+| `minWidth` | int | No | Minimum width in dp (default: `60`). |
+| `minHeight` | int | No | Minimum height in dp (default: `60`). |
+
+Each widget HTML file must define `updateData(base64Data, isInitial)` just like a full theme's `index.html`. Widgets receive the same data payload.
+
+> **Note:** Overlay widgets use a lightweight bridge. Available: `write()`, `writeVar()`, `runMacro()`, `vibrate()`, `playSound()`, `log()`. Only `save()`, `exit()`, and `openSettings()` are unavailable. See [[Bridge Methods]] for details.
+
+#### Example: Overlay theme.json
+
+```json
+{
+  "id": "MetroidOverlay",
+  "type": "overlay",
+  "targetProfileId": "SM",
+  "targetConsole": "SNES",
+  "meta": {
+    "name": "Metroid Overlay",
+    "author": "Your Name",
+    "version": "1.0.0",
+    "description": "Floating HP and ammo counters for Super Metroid.",
+    "minAppVersion": 1
+  },
+  "widgets": [
+    {
+      "id": "hp",
+      "label": "Health",
+      "src": "hp.html",
+      "defaultWidth": 200,
+      "defaultHeight": 60
+    },
+    {
+      "id": "ammo",
+      "label": "Missiles",
+      "src": "ammo.html",
+      "defaultWidth": 150,
+      "defaultHeight": 60,
+      "defaultX": 0,
+      "defaultY": 70
+    }
+  ]
+}
+```
+
+#### Example: Bundle theme.json
+
+```json
+{
+  "id": "MetroidBundle",
+  "type": "bundle",
+  "targetProfileId": "SM",
+  "targetConsole": "SNES",
+  "meta": {
+    "name": "Metroid Bundle",
+    "author": "Your Name",
+    "version": "1.0.0",
+    "description": "Full dashboard on second screen plus floating HP overlay.",
+    "minAppVersion": 1
+  },
+  "hideOverlay": false,
+  "settings": [],
+  "widgets": [
+    {
+      "id": "hp",
+      "label": "Health Bar",
+      "src": "widgets/hp.html",
+      "defaultWidth": 220,
+      "defaultHeight": 50,
+      "resizable": true,
+      "transparent": true
+    }
+  ]
+}
+```
+
+A bundle theme also requires `index.html` for the full-screen dashboard, in addition to the widget HTML files.
 
 ### meta Object
 
@@ -92,9 +193,9 @@ Settings appear in the theme's settings dialog (opened via the overlay gear icon
 
 #### Setting Types
 
-- **`toggle`** — Boolean switch. Values: `"true"` or `"false"`.
-- **`color`** — Color picker. Values: hex strings like `"#6A5ACD"`.
-- **`select`** — Dropdown. Values: one of the strings from the `options` array.
+- **`toggle`**: Boolean switch. Values: `"true"` or `"false"`.
+- **`color`**: Color picker. Values: hex strings like `"#6A5ACD"`.
+- **`select`**: Dropdown. Values: one of the strings from the `options` array.
 
 ### Reading Settings in Your Theme
 

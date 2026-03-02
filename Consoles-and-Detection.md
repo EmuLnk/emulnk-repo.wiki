@@ -30,17 +30,17 @@ EmuLnk identifies which game is running by reading a serial/ID from a known memo
 
 | System | ID | Console | Port | ID Address | ID Method |
 |--------|----|---------|------|------------|-----------|
-| GameCube | `dolphin_gcn` | GCN | 55355 | `0x80000000` | Direct memory — 6-byte game ID at disc header |
-| Wii | `dolphin_wii` | WII | 55356 | `0x80000000` | Direct memory — 6-byte game ID at disc header |
-| PSP | `ppsspp` | PSP | 55355 | `0x00013FF0` | Direct memory — 9-byte disc ID |
-| GBA | `retroarch_gba` | GBA | 55355 | `0x080000AC` | Memory-mapped ROM — 4-byte game code |
-| GB | `retroarch_gb` | GB | 55355 | `0x00200000` | File extraction — ROM title at offset 0x0134 |
-| GBC | `retroarch_gbc` | GBC | 55355 | `0x00200000` | File extraction — ROM title at offset 0x0134 |
-| NES | `retroarch_nes` | NES | 55355 | `0x00200000` | File extraction — CRC32 of ROM data |
-| SNES | `retroarch_snes` | SNES | 55355 | `0x00200000` | File extraction — internal ROM header name |
-| Genesis | `retroarch_genesis` | Genesis | 55355 | `0x00200000` | File extraction — serial from ROM header |
-| PS1 | `retroarch_ps1` | PS1 | 55355 | `0x00200000` | File extraction — serial from disc image |
-| N64 | `retroarch_n64` | N64 | 55355 | `0x00200000` | File extraction — 4-byte game code from ROM header |
+| GameCube | `dolphin_gcn` | GCN | 55355 | `0x80000000` | Direct memory, 6-byte game ID at disc header |
+| Wii | `dolphin_wii` | WII | 55356 | `0x80000000` | Direct memory, 6-byte game ID at disc header |
+| PSP | `ppsspp` | PSP | 55355 | `0x00013FF0` | Direct memory, 9-byte disc ID |
+| GBA | `retroarch_gba` | GBA | 55355 | `0x080000AC` | Memory-mapped ROM, 4-byte game code |
+| GB | `retroarch_gb` | GB | 55355 | `0x00200000` | File extraction, ROM title at offset 0x0134 |
+| GBC | `retroarch_gbc` | GBC | 55355 | `0x00200000` | File extraction, ROM title at offset 0x0134 |
+| NES | `retroarch_nes` | NES | 55355 | `0x00200000` | File extraction, CRC32 of ROM data |
+| SNES | `retroarch_snes` | SNES | 55355 | `0x00200000` | File extraction, internal ROM header name |
+| Genesis | `retroarch_genesis` | Genesis | 55355 | `0x00200000` | File extraction, serial from ROM header |
+| PS1 | `retroarch_ps1` | PS1 | 55355 | `0x00200000` | File extraction, serial from disc image |
+| N64 | `retroarch_n64` | N64 | 55355 | `0x00200000` | File extraction, 4-byte game code from ROM header |
 
 ## Detection Methods
 
@@ -72,7 +72,7 @@ GB:POKEMON BLUE
 GBC:PM_CRYSTAL
 ```
 
-The app splits on `:` to get the platform tag and serial separately. The platform tag is matched against `console` in `consoles.json` to disambiguate — multiple RetroArch systems share the same UDP port (55355) and package name.
+The app splits on `:` to get the platform tag and serial separately. The platform tag is matched against `console` in `consoles.json` to disambiguate. Multiple RetroArch systems share the same UDP port (55355) and package name.
 
 ### Legacy Fallback
 
@@ -82,9 +82,9 @@ If the response contains no `:` (older RetroArch-LNK versions), the app falls ba
 
 Once the app has a game serial, it matches it to a profile:
 
-1. **Exact match** — serial matches an entry in the profile's `gameIds` array.
-2. **Prefix match** — for serials of 6+ characters, checks if any `gameId` starts with the serial (ignoring spaces).
-3. **Filename match** — checks if the serial starts with the profile's filename.
+1. **Exact match**: serial matches an entry in the profile's `gameIds` array.
+2. **Prefix match**: for serials of 6+ characters, checks if any `gameId` starts with the serial (ignoring spaces).
+3. **Filename match**: checks if the serial starts with the profile's filename.
 
 After matching a profile, the app loads it and begins polling all defined data points.
 

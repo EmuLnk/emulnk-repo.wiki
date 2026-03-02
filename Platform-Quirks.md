@@ -25,7 +25,7 @@ Each system has different memory layout behavior that affects how you write prof
 - **Memory exposed:** RDRAM (4-8MB) via `RETRO_MEMORY_SYSTEM_RAM`. No ROM access.
 - **Endianness:** Little-endian in the buffer. Use `u32_le` and `float_le`.
 - **Addressing:** Data points should use physical RDRAM offsets (e.g. `0x00048364`). However, many game guides and cheat databases list N64 virtual addresses (e.g. `0x80048364`).
-- **Virtual address masking:** RetroArch-LNK automatically masks addresses >= `0x20000000` with `& 0x1FFFFFFF`, stripping the kseg0/kseg1 bits. This means you can use native N64 addresses (like `0x80048364`) directly in your profile — the masking happens transparently.
+- **Virtual address masking:** RetroArch-LNK automatically masks addresses >= `0x20000000` with `& 0x1FFFFFFF`, stripping the kseg0/kseg1 bits. This means you can use native N64 addresses (like `0x80048364`) directly in your profile. The masking happens transparently.
 - **ROM identification:** 4-byte game code extracted from ROM file header (offset `0x3B-0x3E` after byte-swap normalization). Three ROM formats exist: `.z64` (big-endian, magic `0x80`), `.v64` (16-bit swapped, magic `0x37`), `.n64` (32-bit swapped, magic `0x40`). The extraction normalizes all formats.
 
 ## NES (Mesen)

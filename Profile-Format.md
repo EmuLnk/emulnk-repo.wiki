@@ -148,10 +148,10 @@ Use either `addresses` (static) or `pointer` + `offset`/`offsets` (dynamic), not
 
 When the app resolves an address from the `addresses` or `pointer` map, it uses a fallback chain based on the detected game ID:
 
-1. **Exact match** — e.g. `"GZLE01"` matches key `"GZLE01"`
-2. **4-char prefix** — e.g. `"GZLE01"` matches key `"GZLE"`
-3. **3-char prefix** — e.g. `"GZLE01"` matches key `"GZL"`
-4. **Default** — falls back to key `"default"`
+1. **Exact match**: e.g. `"GZLE01"` matches key `"GZLE01"`
+2. **4-char prefix**: e.g. `"GZLE01"` matches key `"GZLE"`
+3. **3-char prefix**: e.g. `"GZLE01"` matches key `"GZL"`
+4. **Default**: falls back to key `"default"`
 
 This lets you handle regional variants with a single profile. Put the most common address under `"default"` and override specific regions by game ID.
 

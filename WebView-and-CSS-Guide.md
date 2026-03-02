@@ -10,7 +10,7 @@ The app configures the WebView with these settings:
 | DOM Storage | Enabled | `localStorage` works |
 | File Access | **Disabled** | Cannot load `file://` URLs |
 | Content Access | **Disabled** | Cannot load `content://` URLs |
-| Cache | **Disabled** | `LOAD_NO_CACHE` — always fresh |
+| Cache | **Disabled** | `LOAD_NO_CACHE`, always fresh |
 | Zoom | **Disabled** | No pinch-to-zoom, no zoom controls |
 | Mixed Content | Never (release) / Always (debug) | HTTPS-only in release builds |
 | Web Debugging | Debug builds only | `chrome://inspect` on connected PC |
@@ -42,9 +42,9 @@ body {
 
 The `system.safeArea` object in GameData provides insets in pixels:
 
-- `top` — Includes the 56dp overlay button area. Always account for this unless `hideOverlay` is `true`.
-- `bottom` — Navigation bar area (if present).
-- `left`, `right` — Notch/cutout areas on landscape.
+- `top`: Includes the 56dp overlay button area. Always account for this unless `hideOverlay` is `true`.
+- `bottom`: Navigation bar area (if present).
+- `left`, `right`: Notch/cutout areas on landscape.
 
 ```javascript
 function updateData(base64Data, isInitial) {
@@ -126,7 +126,7 @@ if (isInitial) {
 
 ### Flex Column Layout
 
-A common pattern from existing themes — header with safe area, scrollable content, fixed footer:
+A common pattern from existing themes: header with safe area, scrollable content, fixed footer:
 
 ```css
 body {
