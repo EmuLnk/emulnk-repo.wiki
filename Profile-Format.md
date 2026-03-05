@@ -1,4 +1,6 @@
-A profile is a JSON file that maps game memory addresses to named data points. Profiles live in `profiles/` and are referenced by themes via `targetProfileId`.
+## Overview
+
+A profile is a JSON file mapping game memory addresses to named data points, stored in `profiles/` and referenced by themes via `targetProfileId`.
 
 ## Profile Schema
 
@@ -13,20 +15,18 @@ A profile is a JSON file that maps game memory addresses to named data points. P
 }
 ```
 
-### Top-Level Fields
+## Top-Level Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `id` | string | Yes | Unique identifier. Must match the file name (e.g. `SM.json`). |
-| `name` | string | Yes | Human-readable game name. |
-| `platform` | string | Yes | Console ID (e.g. `"SNES"`, `"N64"`, `"GCN"`). |
-| `gameIds` | string[] | Yes | Game serial(s) this profile matches. See [[Consoles and Detection]]. |
-| `dataPoints` | array | Yes | List of memory addresses to read. |
-| `macros` | array | No | List of macro sequences for write operations. |
+| `id` | string | Yes | Unique identifier matching filename |
+| `name` | string | Yes | Human-readable game name |
+| `platform` | string | Yes | Console ID (e.g., "SNES", "N64", "GCN") |
+| `gameIds` | string[] | Yes | Game serial(s) for matching |
+| `dataPoints` | array | Yes | Memory addresses to read |
+| `macros` | array | No | Write operation sequences |
 
 ## Data Points
-
-Each data point defines one piece of game data to read from memory.
 
 ### Static Address Example
 
@@ -43,8 +43,6 @@ Each data point defines one piece of game data to read from memory.
 
 ### Multi-Region Example
 
-When a game has different memory layouts per region, use the game ID as the key:
-
 ```json
 {
   "id": "health",
@@ -60,8 +58,6 @@ When a game has different memory layouts per region, use the game ID as the key:
 
 ### Pointer Chain Example
 
-For dynamic addresses (heap-allocated data), use `pointer` and `offset`:
-
 ```json
 {
   "id": "health",
@@ -74,11 +70,9 @@ For dynamic addresses (heap-allocated data), use `pointer` and `offset`:
 }
 ```
 
-The app reads a 4-byte pointer from `0x8007A0B0`, then adds `0xDC` to get the final address.
+Reads a 4-byte pointer, then adds the offset to reach the final address.
 
 ### Multi-Level Pointer Chain
-
-For deeper pointer chains, use `offsets` (array) instead of `offset`:
 
 ```json
 {
@@ -92,13 +86,9 @@ For deeper pointer chains, use `offsets` (array) instead of `offset`:
 }
 ```
 
-Resolution: read pointer at `0x80100000` → add `0x10` → dereference → add `0x24` → dereference → add `0x08` → read final value.
-
-Each intermediate offset (except the last) triggers a pointer dereference. Maximum chain depth: **10**.
+Each intermediate offset triggers pointer dereference. Maximum depth: **10 levels**.
 
 ### Formula Example
-
-Transform the raw value with a math expression. Use `v` as the raw value:
 
 ```json
 {
@@ -112,73 +102,73 @@ Transform the raw value with a math expression. Use `v` as the raw value:
 }
 ```
 
-The raw value is available in `data.raw.rotation_y`, and the transformed result is in `data.values.rotation_y`.
+Use `v` for raw value. Results appear in `data.values.rotation_y` and raw in `data.raw.rotation_y`.
 
-### DataPoint Fields
+## DataPoint Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `id` | string | Yes | Unique identifier. Appears as key in `data.values` and `data.raw`. |
-| `type` | string | Yes | Data type (see below). |
-| `size` | integer | Yes | Byte count to read from memory. |
-| `addresses` | object | For static | Map of gameId → hex address. |
-| `pointer` | object | For pointer | Map of gameId → hex base pointer address. |
-| `offset` | string | For pointer | Single hex offset after pointer dereference. |
-| `offsets` | string[] | For pointer | Array of hex offsets for multi-level chains. |
-| `formula` | string | No | Math expression to transform the raw value. |
+| `id` | string | Yes | Unique identifier |
+| `type` | string | Yes | Data type designation |
+| `size` | integer | Yes | Bytes to read |
+| `addresses` | object | For static | gameId → hex address map |
+| `pointer` | object | For pointer | gameId → base pointer map |
+| `offset` | string | For pointer | Single hex offset |
+| `offsets` | string[] | For pointer | Multi-level hex offsets |
+| `formula` | string | No | Transformation expression |
 
 Use either `addresses` (static) or `pointer` + `offset`/`offsets` (dynamic), not both.
 
 ## Data Types
 
-| Type | Size | JS Result | Description |
-|------|------|-----------|-------------|
-| `u8` | 1 | number | Unsigned 8-bit integer (0-255) |
+| Type | Size | Result | Description |
+|------|------|--------|-------------|
+| `u8` | 1 | number | Unsigned 8-bit (0-255) |
 | `u16_le` | 2 | number | Unsigned 16-bit, little-endian |
 | `u16_be` | 2 | number | Unsigned 16-bit, big-endian |
 | `u32_le` | 4 | number | Unsigned 32-bit, little-endian |
 | `u32_be` | 4 | number | Unsigned 32-bit, big-endian |
 | `float_le` | 4 | number | IEEE 754 float, little-endian |
 | `float_be` | 4 | number | IEEE 754 float, big-endian |
-| `bytes` | any | string | Raw binary data, Base64-encoded |
+| `bytes` | any | string | Raw binary, Base64-encoded |
 
-**Choosing endianness:** Use `_be` for big-endian systems (GCN, Wii). Use `_le` for everything else (SNES, Genesis, PS1, N64, GBA, NES, GB/GBC, PSP). See [[Platform Quirks]] for details.
+Use `_be` for big-endian systems (GCN, Wii); use `_le` for others (SNES, Genesis, PS1, N64, NDS, GBA, NES, GB/GBC, PSP).
 
 ## Address Resolution
 
-When the app resolves an address from the `addresses` or `pointer` map, it uses a fallback chain based on the detected game ID:
+Fallback chain for address lookup:
+1. Exact match (e.g., "GZLE01")
+2. 4-character prefix (e.g., "GZLE")
+3. 3-character prefix (e.g., "GZL")
+4. Default fallback
 
-1. **Exact match**: e.g. `"GZLE01"` matches key `"GZLE01"`
-2. **4-char prefix**: e.g. `"GZLE01"` matches key `"GZLE"`
-3. **3-char prefix**: e.g. `"GZLE01"` matches key `"GZL"`
-4. **Default**: falls back to key `"default"`
-
-This lets you handle regional variants with a single profile. Put the most common address under `"default"` and override specific regions by game ID.
+This enables handling regional variants with a single profile.
 
 ## Formulas
 
-Formulas transform raw memory values into meaningful numbers. The expression replaces `v` with the raw numeric value.
+Transform raw memory values using expressions with `v` as the raw value.
 
-**Supported operators:** `+`, `-`, `*`, `/`, `%` (modulo), `^` (power)
+**Supported operators:** `+`, `-`, `*`, `/`, `%`, `^` (power)
 
-**Parentheses** are supported (max nesting depth: 20).
-
-**Max formula length:** 256 characters.
+**Constraints:**
+- Max parenthesis nesting: 20 levels
+- Max formula length: 256 characters
+- Parentheses supported
 
 **Examples:**
 
 | Use Case | Formula |
 |----------|---------|
-| Rotation (u16 → degrees) | `"(98304 - v) % 65536 / 65536.0 * 360.0"` |
-| Wind direction | `"(v + 16384) % 65536 / 65536.0 * 360.0"` |
-| Health percentage | `"v / 256.0 * 100.0"` |
-| Fixed-point conversion | `"v / 4096.0"` |
+| Rotation (u16 → degrees) | `(98304 - v) % 65536 / 65536.0 * 360.0` |
+| Wind direction | `(v + 16384) % 65536 / 65536.0 * 360.0` |
+| Health percentage | `v / 256.0 * 100.0` |
+| Fixed-point conversion | `v / 4096.0` |
 
-If a formula errors, the original raw value is returned.
+Formula errors return the original raw value.
 
 ## Macros
 
-Macros define multi-step write sequences that themes can trigger via `emulink.runMacro(macroId)`.
+Define multi-step write sequences triggered via `emulink.runMacro(macroId)`.
 
 ```json
 {
@@ -199,15 +189,15 @@ Macros define multi-step write sequences that themes can trigger via `emulink.ru
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `varId` | string | Data point ID to write to. |
-| `value` | string | Value to write. A number string (e.g. `"1499"`) writes that literal. A non-numeric string (e.g. `"max_energy"`) reads the current raw value of that data point. |
-| `delay` | number | Milliseconds to wait before this step executes. |
+| `varId` | string | Data point ID to write |
+| `value` | string | Numeric string writes literal; non-numeric string reads current raw value |
+| `delay` | number | Milliseconds to wait |
 
-Steps execute sequentially. A step can have `varId` + `value` (write), `delay` (wait), or both.
+Steps execute sequentially. A step can contain `varId` + `value` (write), `delay` (wait), or both.
 
 ## Complete Example
 
-A profile for Wind Waker (GCN) showing multi-region addresses, formulas, and multiple data types:
+Wind Waker (GCN) profile with multi-region addresses, formulas, and multiple data types:
 
 ```json
 {
