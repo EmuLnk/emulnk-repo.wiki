@@ -1,5 +1,3 @@
-# Consoles and Detection
-
 ## Overview
 EmuLnk identifies running games by reading serial/ID data from known memory addresses defined in `consoles.json`.
 
