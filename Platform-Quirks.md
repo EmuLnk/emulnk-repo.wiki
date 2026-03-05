@@ -28,6 +28,15 @@ Each system has different memory layout behavior that affects how you write prof
 - **Virtual address masking:** RetroArch-LNK automatically masks addresses >= `0x20000000` with `& 0x1FFFFFFF`, stripping the kseg0/kseg1 bits. This means you can use native N64 addresses (like `0x80048364`) directly in your profile. The masking happens transparently.
 - **ROM identification:** 4-byte game code extracted from ROM file header (offset `0x3B-0x3E` after byte-swap normalization). Three ROM formats exist: `.z64` (big-endian, magic `0x80`), `.v64` (16-bit swapped, magic `0x37`), `.n64` (32-bit swapped, magic `0x40`). The extraction normalizes all formats.
 
+## NDS (melonDS-LNK)
+
+- **Core:** melonDS-LNK (standalone emulator)
+- **Memory exposed:** 4MB MainRAM.
+- **Endianness:** Little-endian (ARM9 CPU is LE). Use `u16_le`, `u32_le`.
+- **Address space:** Use ARM9 bus addresses (e.g. `0x02111880`). melonDS-LNK masks with `& 0x003FFFFF` internally to index into MainRAM.
+- **Pointer chains:** Dereferenced pointer values contain ARM9 addresses (`0x02xxxxxx`). The masking is handled automatically.
+- **ROM identification:** 8-byte game ID read from memory at `0x00200000` (e.g. `"IPKE"`).
+
 ## NES (Mesen)
 
 - **Core:** Mesen (RetroArch)
@@ -85,10 +94,10 @@ Each system has different memory layout behavior that affects how you write prof
 - **Address space:** PSP user memory starts at `0x08800000`. Use native PSP addresses in your profile.
 - **ROM identification:** 9-byte disc ID read directly from `0x00013FF0` (e.g. `"ULUS10391"`).
 
-## Quick Reference
+## Quick Reference Table
 
 | System | Endian | u16 type | u32 type | float type | ID Method |
-|--------|--------|----------|----------|------------|-----------|
+|--------|--------|----------|----------|-----------|-----------|
 | GB/GBC | BE | `u16_be` | `u32_be` | — | File (title) |
 | GBA | LE | `u16_le` | `u32_le` | — | Memory (`0x080000AC`) |
 | NES | LE | `u16_le` | — | — | File (CRC32) |
@@ -96,6 +105,7 @@ Each system has different memory layout behavior that affects how you write prof
 | Genesis | LE* | `u16_le` | — | — | File (serial) |
 | PS1 | LE | `u16_le` | `u32_le` | `float_le` | File (disc serial) |
 | N64 | LE | `u16_le` | `u32_le` | `float_le` | File (game code) |
+| NDS | LE | `u16_le` | `u32_le` | — | Memory (`0x00200000`) |
 | GCN | BE | `u16_be` | `u32_be` | `float_be` | Memory (`0x80000000`) |
 | Wii | BE | `u16_be` | `u32_be` | `float_be` | Memory (`0x80000000`) |
 | PSP | LE | `u16_le` | `u32_le` | `float_le` | Memory (`0x00013FF0`) |
