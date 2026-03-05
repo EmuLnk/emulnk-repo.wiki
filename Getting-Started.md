@@ -5,6 +5,7 @@
    - **RetroArch-LNK**: for GB, GBC, GBA, NES, SNES, Genesis, PS1, N64
    - **Dolphin-LNK**: for GameCube and Wii
    - **PPSSPP-LNK**: for PSP
+   - **melonDS-LNK**: for NDS
 3. Both apps must be on the same device (communication is via `localhost` UDP).
 
 ## Folder Structure
@@ -32,7 +33,7 @@ Documents/EmuLink/
     MetroidVisor.json    # Persisted theme settings
 ```
 
-Profiles and themes are downloaded from the [emulnk-repo](https://github.com/EmuLnk/emulnk-repo) catalog. You can also place custom files directly in these folders.
+Profiles and themes are downloaded from the emulnk-repo catalog. Custom files can be placed directly in these folders.
 
 ## Running a Theme
 
@@ -42,6 +43,7 @@ Profiles and themes are downloaded from the [emulnk-repo](https://github.com/Emu
 4. The theme renders on your screen.
 
 EmuLnk supports three theme types:
+
 - **Theme**: Full-screen dashboard on the second screen.
 - **Overlay**: Floating widgets on top of the game.
 - **Bundle**: Both a dashboard theme and overlay widgets in one package.
@@ -57,10 +59,12 @@ Dev mode lets you develop themes on your PC and hot-reload them on your phone.
 1. In EmuLnk settings, enable **Dev Mode**.
 2. Set the **Dev Server URL** to your PC's IP and port (e.g. `http://192.168.1.100:5500`).
 3. On your PC, serve the `emulnk-repo` directory:
-   ```bash
-   cd emulnk-repo
-   python -m http.server 5500
-   ```
+
+```
+cd emulnk-repo
+python -m http.server 5500
+```
+
 4. Select a theme in the app. It loads from your PC instead of local storage.
 
 ### Hot Reload
