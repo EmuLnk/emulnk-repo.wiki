@@ -6,6 +6,7 @@
    - **Dolphin-LNK**: for GameCube and Wii
    - **PPSSPP-LNK**: for PSP
    - **melonDS-LNK**: for NDS
+   - **Azahar-LNK**: for 3DS
 3. Both apps must be on the same device (communication is via `localhost` UDP).
 
 ## Folder Structure

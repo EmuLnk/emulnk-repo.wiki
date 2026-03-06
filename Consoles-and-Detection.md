@@ -33,7 +33,7 @@ EmuLnk identifies running games by reading serial/ID data from known memory addr
 
 ## Supported Systems
 
-The platform supports 11 systems: GameCube, Wii, PSP, NDS, GBA, Game Boy/Game Boy Color, NES, SNES, Genesis, PS1, and N64 — each with specific memory addresses and identification methods.
+The platform supports 12 systems: GameCube, Wii, PSP, NDS, 3DS, GBA, Game Boy/Game Boy Color, NES, SNES, Genesis, PS1, and N64 — each with specific memory addresses and identification methods.
 
 ## Detection Approaches
 

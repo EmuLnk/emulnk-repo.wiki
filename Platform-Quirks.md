@@ -37,6 +37,19 @@ Each system has different memory layout behavior that affects how you write prof
 - **Pointer chains:** Dereferenced pointer values contain ARM9 addresses (`0x02xxxxxx`). The masking is handled automatically.
 - **ROM identification:** 8-byte game ID read from memory at `0x00200000` (e.g. `"IPKE"`).
 
+## 3DS (Azahar-LNK)
+
+- **Core:** Azahar-LNK (standalone emulator, Citra/Azahar fork)
+- **Memory exposed:** Full 3DS virtual address space via EmuLnk UDP server.
+- **Endianness:** Little-endian (ARM11 CPU is LE). Use `u16_le`, `u32_le`, `float_le`.
+- **Address space:** Use 3DS virtual addresses directly:
+  - Process image: `0x00100000–0x04000000`
+  - Heap: `0x08000000–0x10000000`
+  - Linear heap: `0x14000000–0x1C000000`
+- **Pointer chains:** Dereferenced pointer values are 3DS virtual addresses. Heap pointers are typically in the `0x08xxxxxx` range.
+- **ROM identification:** Virtual address `0x00200000` returns `"3DS:<16-hex-digit-title-id>"` (e.g. `"3DS:0004000000126300"`). The app strips the `3DS:` prefix for matching against `gameIds`.
+- **Note:** CTRPF/NTR cheat addresses from real hardware may not work — Azahar's heap layout can differ. Verify addresses against live memory.
+
 ## NES (Mesen)
 
 - **Core:** Mesen (RetroArch)
@@ -106,6 +119,7 @@ Each system has different memory layout behavior that affects how you write prof
 | PS1 | LE | `u16_le` | `u32_le` | `float_le` | File (disc serial) |
 | N64 | LE | `u16_le` | `u32_le` | `float_le` | File (game code) |
 | NDS | LE | `u16_le` | `u32_le` | — | Memory (`0x00200000`) |
+| 3DS | LE | `u16_le` | `u32_le` | `float_le` | Memory (`0x00200000`) |
 | GCN | BE | `u16_be` | `u32_be` | `float_be` | Memory (`0x80000000`) |
 | Wii | BE | `u16_be` | `u32_be` | `float_be` | Memory (`0x80000000`) |
 | PSP | LE | `u16_le` | `u32_le` | `float_le` | Memory (`0x00013FF0`) |
