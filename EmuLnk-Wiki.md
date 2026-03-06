@@ -3,7 +3,7 @@ EmuLnk is a companion app for retro game emulators. It reads live game memory ov
 ## How It Works
 
 1. A patched emulator (RetroArch-LNK or Dolphin-LNK) exposes game memory via a UDP binary protocol.
-2. The EmuLnk app detects the running game, loads a **profile** (address map), and polls memory at 5 Hz.
+2. The EmuLnk app detects the running game, loads a **profile** (address map), and polls memory (default 5 Hz, configurable per theme).
 3. A **theme** (HTML/CSS/JS running in a WebView) receives the data and renders it, either as a full-screen dashboard on a second screen, or as floating overlay widgets on top of the game.
 
 Themes can also write back to game memory, execute macros, play sounds, and vibrate the device.
@@ -22,6 +22,7 @@ Themes can also write back to game memory, execute macros, play sounds, and vibr
 | Nintendo 64 | RetroArch-LNK (Mupen64Plus-Next) | `N64` |
 | GameCube | Dolphin-LNK | `GCN` |
 | Wii | Dolphin-LNK | `WII` |
+| NDS | melonDS-LNK | `NDS` |
 | PSP | PPSSPP-LNK | `PSP` |
 
 ## Wiki Pages

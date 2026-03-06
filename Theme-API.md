@@ -2,7 +2,7 @@ The app communicates with your theme through two global JavaScript functions tha
 
 ## updateData(base64Data, isInitial)
 
-Called whenever game data changes (approximately 5 times per second). Also called once on page load with `isInitial = true`.
+Called whenever game data changes. By default this is approximately 5 times per second (200ms interval), but themes can configure a different rate via `pollingInterval` in `theme.json` (see [[Theme Format]]). Also called once on page load with `isInitial = true`.
 
 ### Parameters
 
@@ -132,6 +132,6 @@ function onGameClosed() {
 
 ## Timing
 
-- `updateData` is called at ~5 Hz (every 200ms polling interval).
+- `updateData` is called at the theme's configured polling rate. The default is ~5 Hz (every 200ms). Themes can set a custom rate via `pollingInterval` in `theme.json` (e.g. `1000` for 1 Hz). The effective rate may be capped by the console's `minPollingInterval` floor.
 - On page load, the app calls `updateData` with `isInitial = true`. If the function isn't defined yet (script still loading), the app retries after 300ms.
 - Keep your `updateData` handler fast. Avoid heavy DOM manipulation on every call. Diff against previous values and only update what changed.

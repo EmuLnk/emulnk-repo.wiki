@@ -11,7 +11,9 @@ EmuLnk identifies running games by reading serial/ID data from known memory addr
     "console": "SNES",
     "port": 55355,
     "idAddress": "0x00200000",
-    "idSize": 40
+    "idSize": 40,
+    "emulatorId": "retroarch",
+    "minPollingInterval": 100
   }
 ]
 ```
@@ -26,6 +28,8 @@ EmuLnk identifies running games by reading serial/ID data from known memory addr
 | `port` | integer | UDP port for binary protocol |
 | `idAddress` | string | Hex memory address for game serial |
 | `idSize` | integer | Bytes to read (optional, has default) |
+| `emulatorId` | string | EMLK discovery identifier. Matches the emulator's `identify()` response. Empty string = legacy mode (always probe). |
+| `minPollingInterval` | integer | Fastest supported polling rate in milliseconds. The app will never poll faster than this floor. Optional — omit for no limit. |
 
 ## Supported Systems
 

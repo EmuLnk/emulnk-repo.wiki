@@ -65,6 +65,7 @@ MyTheme/
 | `meta` | object | Yes | Display metadata for the catalog. |
 | `type` | string | No | `"theme"`, `"overlay"`, or `"bundle"`. Defaults to `"theme"`. |
 | `hideOverlay` | boolean | No | If `true`, hides the app's floating control overlay. Default `false`. |
+| `pollingInterval` | integer | No | Preferred memory polling rate in milliseconds. Default `200` (~5 Hz). See [Polling Interval](#polling-interval). |
 | `settings` | array | No | User-configurable settings shown in the settings dialog. |
 | `widgets` | array | For overlay/bundle | Widget definitions for floating overlay panels. |
 
@@ -93,6 +94,7 @@ Overlay and bundle themes define their floating widgets in the `widgets` array. 
 | `transparent` | boolean | No | Transparent WebView background (default: `true`). |
 | `minWidth` | int | No | Minimum width in dp (default: `60`). |
 | `minHeight` | int | No | Minimum height in dp (default: `60`). |
+| `screenTarget` | string | No | `"primary"` or `"secondary"` — which screen to render on in dual-screen mode (default: `"primary"`). |
 
 Each widget HTML file must define `updateData(base64Data, isInitial)` just like a full theme's `index.html`. Widgets receive the same data payload.
 
@@ -212,6 +214,26 @@ function updateData(base64Data, isInitial) {
 ```
 
 Use `emulink.save(key, value)` to persist a setting change from JavaScript (e.g. after a user interaction within the theme itself).
+
+### Polling Interval
+
+By default, EmuLnk polls emulator memory at 200ms (~5 Hz). Themes can request a different rate by setting `pollingInterval` in `theme.json`:
+
+```json
+{
+  "pollingInterval": 1000
+}
+```
+
+This is useful for themes that don't need high-frequency updates (e.g. a team roster or map that changes rarely), saving battery and CPU.
+
+The effective polling rate is resolved as:
+
+```
+max(console.minPollingInterval, theme.pollingInterval)
+```
+
+clamped to **50–5000ms**. If a console defines a `minPollingInterval` floor (see [[Consoles and Detection]]), the app will never poll faster than the console allows. If the theme omits `pollingInterval`, the default 200ms is used.
 
 ## index.html Requirements
 
