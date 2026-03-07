@@ -48,7 +48,7 @@ Each system has different memory layout behavior that affects how you write prof
   - Linear heap: `0x14000000–0x1C000000`
 - **Pointer chains:** Dereferenced pointer values are 3DS virtual addresses. Heap pointers are typically in the `0x08xxxxxx` range.
 - **ROM identification:** Virtual address `0x00200000` returns `"3DS:<16-hex-digit-title-id>"` (e.g. `"3DS:0004000000126300"`). The app strips the `3DS:` prefix for matching against `gameIds`.
-- **Note:** CTRPF/NTR cheat addresses from real hardware may not work — Azahar's heap layout can differ. Verify addresses against live memory.
+- **Note:** CTRPF/NTR cheat addresses from real hardware may not work since Azahar's heap layout can differ. Verify addresses against live memory.
 
 ## NES (Mesen)
 

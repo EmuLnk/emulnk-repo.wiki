@@ -94,7 +94,7 @@ Overlay and bundle themes define their floating widgets in the `widgets` array. 
 | `transparent` | boolean | No | Transparent WebView background (default: `true`). |
 | `minWidth` | int | No | Minimum width in dp (default: `60`). |
 | `minHeight` | int | No | Minimum height in dp (default: `60`). |
-| `screenTarget` | string | No | `"primary"` or `"secondary"` — which screen to render on in dual-screen mode (default: `"primary"`). |
+| `screenTarget` | string | No | `"primary"` or `"secondary"`. Selects which screen to render on in dual-screen mode (default: `"primary"`). |
 
 Each widget HTML file must define `updateData(base64Data, isInitial)` just like a full theme's `index.html`. Widgets receive the same data payload.
 

@@ -29,11 +29,11 @@ EmuLnk identifies running games by reading serial/ID data from known memory addr
 | `idAddress` | string | Hex memory address for game serial |
 | `idSize` | integer | Bytes to read (optional, has default) |
 | `emulatorId` | string | EMLK discovery identifier. Matches the emulator's `identify()` response. Empty string = legacy mode (always probe). |
-| `minPollingInterval` | integer | Fastest supported polling rate in milliseconds. The app will never poll faster than this floor. Optional — omit for no limit. |
+| `minPollingInterval` | integer | Fastest supported polling rate in milliseconds. The app will never poll faster than this floor. Optional, omit for no limit. |
 
 ## Supported Systems
 
-The platform supports 12 systems: GameCube, Wii, PSP, NDS, 3DS, GBA, Game Boy/Game Boy Color, NES, SNES, Genesis, PS1, and N64 — each with specific memory addresses and identification methods.
+The platform supports 12 systems: GameCube, Wii, PSP, NDS, 3DS, GBA, Game Boy/Game Boy Color, NES, SNES, Genesis, PS1, and N64, each with specific memory addresses and identification methods.
 
 ## Detection Approaches
 

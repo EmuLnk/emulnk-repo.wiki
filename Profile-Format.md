@@ -142,7 +142,7 @@ Fallback chain for address lookup:
 3. 3-character prefix (e.g., "GZL")
 4. Default fallback
 
-This enables handling regional variants with a single profile.
+Useful for handling regional variants with a single profile.
 
 ## Formulas
 
