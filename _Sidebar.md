@@ -14,5 +14,8 @@
 - [[Consoles and Detection]]
 - [[Platform Quirks]]
 
+**Reference**
+- [[Supported Games]]
+
 **Community**
 - [[Contributing]]

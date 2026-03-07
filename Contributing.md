@@ -1,13 +1,32 @@
 Themes and profiles are submitted as pull requests to the [emulnk-repo](https://github.com/EmuLnk/emulnk-repo) repository.
 
+## Content Types
+
+| Type | Description |
+|------|-------------|
+| **Theme** | Full-screen layout. Single HTML file. |
+| **Overlay** | Multiple draggable widgets. Each widget is a separate HTML file. |
+| **Bundle** | Theme + overlay together. |
+| **Widget** | Single widget. Users pick and arrange their own. |
+
 ## Submitting a Theme
+
+### Folder Path
+
+```
+themes/{console}/{profileId}/{themeId}/
+```
+
+- **`{console}`**: console code from `consoles.json` (e.g. `GCN`, `NDS`, `PSP`)
+- **`{profileId}`**: profile ID from `profiles/` (e.g. `GZL`, `IPKE`, `MHFU`)
+- **`{themeId}`**: theme ID in PascalCase, `{ProfileId}{Purpose}` (e.g. `GZLNavigator`, `IPKETypeBadges`)
 
 ### Required Files
 
 ```
-themes/YourTheme/
+themes/{console}/{profileId}/{themeId}/
   theme.json         # Metadata, target profile, settings
-  index.html         # Entry point
+  index.html         # Entry point (themes), or widgets/ folder (overlays)
   preview.png        # Preview image (shown in catalog)
 ```
 
@@ -16,13 +35,14 @@ themes/YourTheme/
 ```
   style.css          # Stylesheet
   app.js             # JavaScript
-  *.mp3 / *.wav      # Sound files
-  *.png / *.jpg      # Images
+  assets/            # Images, SVGs, sounds
+  widgets/           # Widget HTML files (overlay/bundle type)
 ```
 
 ### Naming Conventions
 
-- **Folder name** = theme `id` in `theme.json`. Use PascalCase (e.g. `GoldenEyeHUD`, `CrystalHUD`).
+- **Theme ID** = folder name = `id` in `theme.json`. Use `{ProfileId}{Purpose}` in PascalCase.
+  - Examples: `GZLNavigator`, `BPEPartyHUD`, `IPKEMoveEff`, `MH4UMonsterIntel`
 - **File names** should not contain spaces. Use lowercase with hyphens for assets (e.g. `boss-icon.png`).
 
 ### Preview Image
@@ -32,25 +52,69 @@ themes/YourTheme/
 - Content: Screenshot of the theme in action with real game data
 - Keep file size reasonable (under 500KB)
 
-### Catalog Entry
+### Catalog Entry (`index.json` v2)
 
-Add your theme to `index.json`:
+Add your theme under the matching game in `index.json`. If the game doesn't exist yet, create a new game entry.
 
 ```json
 {
-  "id": "YourTheme",
-  "name": "Display Name",
-  "author": "Your Name",
-  "version": "1.0.0",
-  "description": "One or two sentences describing what the theme does.",
-  "type": "overlay",
-  "targetProfileId": "SM",
-  "minAppVersion": 1,
-  "previewUrl": "https://raw.githubusercontent.com/EmuLnk/emulnk-repo/main/themes/YourTheme/preview.png"
+  "profileId": "SM",
+  "name": "Super Metroid",
+  "console": "SNES",
+  "themes": [
+    {
+      "id": "SMVisor",
+      "name": "Visor",
+      "author": "Your Name",
+      "version": "1.0.0",
+      "type": "theme",
+      "tags": ["stats", "tracker"],
+      "description": "One or two sentences describing what the theme does.",
+      "minAppVersion": 1,
+      "previewUrl": "https://raw.githubusercontent.com/EmuLnk/emulnk-repo/main/themes/SNES/SM/SMVisor/preview.png"
+    }
+  ]
 }
 ```
 
-> **Note:** The `"type"` field can be `"theme"`, `"overlay"`, or `"bundle"`. Omit it for regular themes (defaults to `"theme"`).
+#### Schema
+
+Each **game** entry:
+| Field | Required | Description |
+|-------|----------|-------------|
+| `profileId` | Yes | Must match a file in `profiles/` |
+| `name` | Yes | Full game name |
+| `console` | Yes | Console code from `consoles.json` |
+| `coverUrl` | No | Game cover image URL (falls back to console icon) |
+| `themes` | Yes | Array of theme entries |
+
+Each **theme** entry:
+| Field | Required | Description |
+|-------|----------|-------------|
+| `id` | Yes | Must match folder name |
+| `name` | Yes | Display name |
+| `author` | Yes | Author name |
+| `version` | Yes | Semver version |
+| `type` | Yes | `"theme"`, `"overlay"`, or `"bundle"` |
+| `tags` | Yes | Array of tag strings (see vocabulary below) |
+| `description` | Yes | 1-2 sentence description |
+| `minAppVersion` | Yes | Minimum app version required |
+| `previewUrl` | No | URL to preview.png |
+
+### Tag Vocabulary
+
+| Tag | Meaning |
+|-----|---------|
+| `stats` | Shows hidden stats (IVs, EVs, HP, etc.) |
+| `battle` | Active during combat |
+| `minimap` | Map or navigation display |
+| `navigation` | Positional awareness (compass, heading) |
+| `radar` | Proximity/position radar |
+| `tracker` | Progress tracking (bosses, items, objectives) |
+| `party` | Party/team viewer |
+| `types` | Type effectiveness/badges |
+| `combat` | Combat-focused (monster HP, weapons) |
+| `moves` | Move/skill information |
 
 ### Overlay Themes
 
@@ -59,6 +123,30 @@ When submitting an overlay or bundle theme:
 - Include all widget HTML files referenced in `widgets[].src` in your theme folder.
 - Each widget HTML file must define `updateData(base64Data, isInitial)` the same as `index.html`.
 - Preview image should show the overlay widgets on top of a game, so reviewers can see the intended layout.
+
+### `theme.json` Fields
+
+The `theme.json` manifest must include:
+
+```json
+{
+  "id": "YourThemeId",
+  "type": "theme",
+  "targetProfileId": "SM",
+  "targetConsole": "SNES",
+  "meta": { ... },
+  ...
+}
+```
+
+- `id` must match the folder name
+- `type` must be `"theme"`, `"overlay"`, or `"bundle"`
+- `targetConsole` must match the console directory
+- `targetProfileId` must match the profile directory
+
+### Widget Store (`widgets/` folder)
+
+Each `themes/{console}/{profileId}/` directory has a `widgets/` folder for the per-game widget store. Don't put theme files in it.
 
 ## Submitting a Profile
 
@@ -121,6 +209,10 @@ Before submitting, verify:
 - [ ] Overlay widgets render at default size and position (if overlay/bundle).
 - [ ] Widgets are draggable and resizable in edit mode (if overlay/bundle).
 - [ ] Widget HTML handles transparent background correctly (if overlay/bundle).
+- [ ] `theme.json` `id` matches folder name.
+- [ ] `targetConsole` matches console directory.
+- [ ] `targetProfileId` matches profile directory.
+- [ ] Tags use only allowed vocabulary values.
 
 ## Dev Mode Testing
 
