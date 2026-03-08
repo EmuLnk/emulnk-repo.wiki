@@ -21,17 +21,17 @@ Documents/EmuLink/
     GE.json              # GoldenEye profile
     ...
   themes/
-    MetroidVisor/
+    SMVisor/
       theme.json         # Theme metadata & settings
       index.html         # Entry point
       style.css           # (optional)
       app.js              # (optional)
       preview.png         # (optional, for catalog)
       ...
-    GoldenEyeHUD/
+    GEMissionHUD/
       ...
   saves/
-    MetroidVisor.json    # Persisted theme settings
+    SMVisor.json         # Persisted theme settings
 ```
 
 Profiles and themes are downloaded from the emulnk-repo catalog. Custom files can be placed directly in these folders.

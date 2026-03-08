@@ -67,6 +67,7 @@ MyTheme/
 | `hideOverlay` | boolean | No | If `true`, hides the app's floating control overlay. Default `false`. |
 | `pollingInterval` | integer | No | Preferred memory polling rate in milliseconds. Default `200` (~5 Hz). See [Polling Interval](#polling-interval). |
 | `settings` | array | No | User-configurable settings shown in the settings dialog. |
+| `screenTarget` | string | No | `"primary"` or `"secondary"`. Controls which display renders the theme in dual-screen mode. Themes default to `"secondary"`, overlays to `"primary"`. |
 | `widgets` | array | For overlay/bundle | Widget definitions for floating overlay panels. |
 
 ### Theme Types
@@ -178,6 +179,7 @@ A bundle theme also requires `index.html` for the full-screen dashboard, in addi
 | `version` | string | Yes | Semantic version (e.g. `"1.0.0"`). |
 | `description` | string | Yes | Short description (1-2 sentences). |
 | `minAppVersion` | integer | Yes | Minimum EmuLnk app version required. Currently `1`. |
+| `credits` | array | No | Array of credit/attribution strings. |
 
 ### Settings
 
