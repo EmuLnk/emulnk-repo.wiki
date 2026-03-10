@@ -166,6 +166,47 @@ The file name should match the profile `id` (e.g. `SM.json` for `id: "SM"`).
 - `gameIds` must accurately match the target game's serial(s).
 - Addresses must be verified against the correct emulator core and game version.
 - Use `"default"` address key for the most common version.
+- If the profile is for a ROM hack that shares most addresses with an existing game, use `"extends"` to inherit from the base profile instead of duplicating everything. See [[Profile Format#Profile Inheritance]].
+
+## Submitting a ROM Hash
+
+ROM hashes let EmuLnk identify specific ROM versions and ROM hacks. Hashes are stored in `hashes.json` at the repo root.
+
+### Format
+
+```json
+{
+  "a3f5c7d8e9b2...": {
+    "profileId": "BPE",
+    "label": "Pokemon Emerald (USA)",
+    "version": "1.0"
+  }
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| (key) | string | MD5 hash of the ROM |
+| `profileId` | string | Profile ID to load for this ROM |
+| `label` | string | Human-readable ROM name |
+| `version` | string | ROM version or variant identifier |
+
+Multiple hashes can point to the same profile (e.g. v1.0 and v1.1 of a hack with identical memory layouts).
+
+### How to Get the Hash
+
+1. Load the ROM in a patched emulator.
+2. Open EmuLnk with dev mode enabled.
+3. The ROM hash is shown on the launcher screen.
+4. Add the hash to `hashes.json` and submit a PR.
+
+### ROM Hack Profiles
+
+If your ROM hack has different memory addresses from the base game:
+
+1. Create a new profile with `"extends": "BASE_PROFILE_ID"`.
+2. Override only the changed bundles or data points.
+3. Add the ROM hash to `hashes.json` pointing to your new profile.
 
 ## Review Criteria
 

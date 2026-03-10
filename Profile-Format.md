@@ -25,6 +25,8 @@ A profile is a JSON file mapping game memory addresses to named data points, sto
 | `gameIds` | string[] | Yes | Game serial(s) for matching |
 | `dataPoints` | array | Yes | Memory addresses to read |
 | `macros` | array | No | Write operation sequences |
+| `extends` | string | No | Parent profile ID for inheritance (see Profile Inheritance) |
+| `bundles` | object | No | Named memory group definitions (see Bundles) |
 
 ## Data Points
 
@@ -116,6 +118,8 @@ Use `v` for raw value. Results appear in `data.values.rotation_y` and raw in `da
 | `offset` | string | For pointer | Single hex offset |
 | `offsets` | string[] | For pointer | Multi-level hex offsets |
 | `formula` | string | No | Transformation expression |
+| `stable` | boolean | No | If `true`, this data point is shown even in FALLBACK mode. Default `false`. |
+| `bundle` | string | For bundle | Bundle name from the profile's `bundles` map |
 
 Use either `addresses` (static) or `pointer` + `offset`/`offsets` (dynamic), not both.
 
@@ -143,6 +147,105 @@ Fallback chain for address lookup:
 4. Default fallback
 
 Useful for handling regional variants with a single profile.
+
+## Bundles
+
+Bundles group related memory addresses under a common base. Data points reference a bundle name and an offset. When a ROM hack shifts a memory region, only the bundle base needs updating.
+
+### Static Base
+
+```json
+{
+  "bundles": {
+    "player": { "base": "0x02024400" }
+  },
+  "dataPoints": [
+    {
+      "id": "hp",
+      "type": "u16_le",
+      "size": 2,
+      "bundle": "player",
+      "offset": "0x00"
+    },
+    {
+      "id": "attack",
+      "type": "u16_le",
+      "size": 2,
+      "bundle": "player",
+      "offset": "0x02"
+    }
+  ]
+}
+```
+
+Resolution: `base + offset = final address`.
+
+### Regional Base
+
+The base can be a map of game ID to address:
+
+```json
+{
+  "bundles": {
+    "player": {
+      "base": {
+        "BPEE": "0x02024400",
+        "BPEJ": "0x02024600",
+        "default": "0x02024400"
+      }
+    }
+  }
+}
+```
+
+### Pointer-Resolved Base
+
+For platforms with dynamic memory (3DS, PSP):
+
+```json
+{
+  "bundles": {
+    "active_pokemon": {
+      "pointer": "0x02100000",
+      "chain": ["0x10", "0x04"]
+    }
+  }
+}
+```
+
+The pointer chain is followed at runtime to find the base address. Data point offsets are added to the resolved base.
+
+### Legacy Format
+
+Profiles using the `addresses` map format (without bundles) are still supported. Both formats can coexist in the same profile. New profiles should prefer bundles.
+
+## Profile Inheritance
+
+A profile can extend another profile using the `extends` field. The child inherits data points, bundles, and macros from the parent, and can override specific entries.
+
+```json
+{
+  "id": "emerald_rogue",
+  "name": "Pokemon Emerald Rogue",
+  "platform": "GBA",
+  "gameIds": [],
+  "extends": "BPE",
+  "bundles": {
+    "player": { "base": "0x02025000" }
+  },
+  "dataPoints": []
+}
+```
+
+### Merge Rules
+
+- **bundles**: Field-level merge. Child overrides parent bundles by key. Within a bundle, child fields override parent fields.
+- **dataPoints**: Override by `id`. Unmatched parent data points are inherited. New child entries are appended.
+- **macros**: Same as dataPoints.
+- **gameIds**: NOT inherited. The child must define its own (or use hash-only detection).
+- **name**, **platform**: Child takes priority.
+
+Maximum inheritance depth: 3.
 
 ## Formulas
 

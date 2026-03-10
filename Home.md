@@ -16,5 +16,8 @@ EmuLnk is a companion app for retro game emulators. It reads live game memory ov
 - [[Consoles and Detection]]:`consoles.json` and game identification
 - [[Platform Quirks]]:Per-system memory layout notes for profile authors
 
+**Reference**
+- [[Supported Games]]:Games with profiles and hash entries
+
 **Community**
 - [[Contributing]]:How to submit themes and profiles
