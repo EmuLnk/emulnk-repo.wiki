@@ -260,7 +260,7 @@ Before submitting, verify:
 The fastest way to iterate:
 
 1. Clone the `emulnk-repo` locally.
-2. Start a local server: `python -m http.server 5500`
+2. Start the dev server: `python tools/dev-server.py 5500` (provides `/__dev_reload` and `/__dev_sync`)
 3. Enable dev mode in EmuLnk and point to your server.
 4. Edit files on your PC. The theme hot-reloads on your phone within 1 second.
 5. Use `emulink.log()` and `console.log()` for debugging.

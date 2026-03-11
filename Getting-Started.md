@@ -63,14 +63,20 @@ Dev mode lets you develop themes on your PC and hot-reload them on your phone.
 
 ```
 cd emulnk-repo
-python -m http.server 5500
+python tools/dev-server.py 5500
 ```
 
 4. Select a theme in the app. It loads from your PC instead of local storage.
 
 ### Hot Reload
 
-In dev mode, the WebView polls the server every 1 second. When it detects a file change (via `Last-Modified` or `Content-Length` headers), the page auto-reloads.
+In dev mode, the WebView polls the dev server's `/__dev_reload` endpoint every second. When the server reports a newer modification timestamp for the theme directory, all widgets auto-reload.
+
+### Bulk Sync
+
+The dev server exposes a `/__dev_sync` endpoint that returns a ZIP of the entire repo (wrapped in a `dev/` root folder). When dev mode is on, pressing the app's sync button hits this endpoint instead of the normal GitHub download, replacing your local EmuLnk content directory with the ZIP contents. **Note:** any local-only files not present in the repo (e.g. user-created profiles) will be removed during sync.
+
+Use **hot reload** for iterating on a single theme (instant, no sync needed). Use **bulk sync** when you've added or removed files, updated profiles, or need the full directory structure refreshed on the device.
 
 ### Debug Console
 
