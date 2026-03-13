@@ -3,7 +3,7 @@ EmuLnk is a companion app for retro game emulators. It reads live game memory ov
 ## Wiki Pages
 
 **Getting Started**
-- [[Getting Started]]:Install, configure, and run your first theme
+- [[Getting Started]]: Install, configure, and run your first theme
 
 **Theme Development**
 - [[Theme Format]]: `theme.json` schema and file structure
