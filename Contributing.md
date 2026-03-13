@@ -48,7 +48,7 @@ themes/{console}/{profileId}/{themeId}/
 ### Preview Image
 
 - Format: PNG
-- Resolution: 1080x2400 recommended (portrait, phone aspect ratio)
+- Resolution: 1080x2400 recommended (portrait, device aspect ratio)
 - Content: Screenshot of the theme in action with real game data
 - Keep file size reasonable (under 500KB)
 
@@ -270,7 +270,7 @@ The validator skips any line containing `// emulink-allow:`.
 
 ## Framework Policy
 
-VDOM frameworks are banned because overlays update at 5-20 Hz in mobile WebViews, where VDOM diffing wastes CPU. The validator rejects imports from:
+VDOM frameworks are banned because overlays update at 5-20 Hz in Android WebViews, where VDOM diffing wastes CPU. The validator rejects imports from:
 
 - React, ReactDOM, Vue, Angular, Preact (full)
 
@@ -316,7 +316,7 @@ The fastest way to iterate:
 1. Clone the `emulnk-repo` locally.
 2. Start the dev server: `pnpm dev` (provides `/__dev_reload` and `/__dev_sync`)
 3. Enable dev mode in EmuLnk and point to your server.
-4. Edit files on your PC. The theme hot-reloads on your phone within 1 second.
+4. Edit files on your PC. The theme hot-reloads on your device within 1 second.
 5. Use `emulink.log()` and `console.log()` for debugging.
 6. Once everything works, submit your PR.
 

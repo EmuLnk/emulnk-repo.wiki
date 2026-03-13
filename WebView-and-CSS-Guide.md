@@ -206,7 +206,7 @@ If you need a library, bundle it as a local `.js` file in your theme directory.
 
 In debug builds, Chrome DevTools is available:
 
-1. Connect your phone to your PC via USB.
-2. Enable USB debugging on your phone.
+1. Connect your device to your PC via USB.
+2. Enable USB debugging on your device.
 3. Open `chrome://inspect` in Chrome on your PC.
 4. Your WebView should appear under "Remote Target". Click "inspect" to open DevTools.

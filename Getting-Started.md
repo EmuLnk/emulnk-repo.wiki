@@ -41,7 +41,7 @@ Profiles and themes are downloaded from the emulnk-repo catalog. Custom files ca
 1. Open the emulator and load a game.
 2. Open EmuLnk. It auto-detects the running game.
 3. Select a theme from the catalog (or your local themes).
-4. The theme renders on your screen.
+4. The theme renders on your device.
 
 EmuLnk supports three theme types:
 
@@ -53,7 +53,7 @@ Overlay themes require the "Draw over other apps" permission (prompted during on
 
 ## Dev Mode
 
-Dev mode lets you develop themes on your PC and hot-reload them on your phone.
+Dev mode lets you develop themes on your PC and hot-reload them on your device.
 
 ### Setup
 
@@ -96,7 +96,7 @@ The dev server supports both TypeScript and vanilla themes:
 
 ### Windows Firewall
 
-The dev server needs to accept inbound connections from your phone. Run this once in an elevated PowerShell:
+The dev server needs to accept inbound connections from your device. Run this once in an elevated PowerShell:
 
 ```powershell
 New-NetFirewallRule -DisplayName "EmuLnk Dev" -Direction Inbound -Protocol TCP -LocalPort 5173-5180 -Action Allow
@@ -110,7 +110,7 @@ The dev server must run from **PowerShell (native Windows)**, not WSL2. WSL2's N
 
 Debug builds have WebView debugging enabled. To inspect your theme live:
 
-1. Connect your phone to your PC via USB (with USB debugging on).
+1. Connect your device to your PC via USB (with USB debugging on).
 2. Open `chrome://inspect` in Chrome on your PC.
 3. Your theme's WebView appears under "Remote Target" - click "inspect" to open DevTools.
 
@@ -118,7 +118,7 @@ This gives you the full Chrome DevTools experience: console, DOM inspector, CSS 
 
 ### Screen Mirroring
 
-For development without constantly looking at your phone:
+For development without constantly looking at your device:
 
 - **Linux/macOS:** [scrcpy](https://github.com/Genymobile/scrcpy) - lightweight USB/Wi-Fi screen mirroring.
 - **Windows:** [ThorCPY](https://github.com/theswest/ThorCPY) - Windows-native scrcpy frontend.

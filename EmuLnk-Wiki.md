@@ -1,4 +1,4 @@
-EmuLnk is a companion app for retro game emulators. It reads live game memory over UDP and renders real-time HTML themes on your phone: HUDs, maps, trackers, and tools that enhance gameplay without modifying the game.
+EmuLnk is a companion app for retro game emulators. It reads live game memory over UDP and renders real-time HTML themes on your device: HUDs, maps, trackers, and tools that enhance gameplay without modifying the game.
 
 ## How It Works
 
