@@ -2,14 +2,14 @@ The app communicates with your theme through two global JavaScript functions tha
 
 ## updateData(base64Data, isInitial)
 
-Called whenever game data changes. By default this is approximately 5 times per second (200ms interval), but themes can configure a different rate via `pollingInterval` in `theme.json` (see [[Theme Format]]). Also called once on page load with `isInitial = true`.
+Called whenever game data changes. By default this is approximately 5 times per second (200ms interval), but themes can configure a different rate via 'pollingInterval' in 'theme.json' (see [[Theme Format]]). Also called once on page load with 'isInitial = true'.
 
 ### Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `base64Data` | string | Base64-encoded JSON string containing all game data. |
-| `isInitial` | boolean | `true` on the first call after page load. |
+| `isInitial` | boolean | 'true' on the first call after page load. |
 
 ### Decoding
 
@@ -78,11 +78,11 @@ function updateData(base64Data, isInitial) {
 | `float_le`, `float_be` | number | IEEE 754 float |
 | `bytes` | string | Base64-encoded binary data |
 
-When a data point has a `formula`, `values` contains the transformed result and `raw` contains the original integer.
+When a data point has a 'formula', 'values' contains the transformed result and 'raw' contains the original integer.
 
-### Parsing `bytes` Data Points
+### Parsing 'bytes' Data Points
 
-Many profiles use the `bytes` type for structured data (party arrays, enemy blocks, etc.). Decode and parse with `DataView`:
+Many profiles use the 'bytes' type for structured data (party arrays, enemy blocks, etc.). Decode and parse with 'DataView':
 
 ```javascript
 function parseBytes(base64Str) {
@@ -114,9 +114,9 @@ function updateData(base64Data, isInitial) {
 }
 ```
 
-The second argument to `getUint16` / `getUint32` / `getFloat32` is `littleEndian`:
-- `true` for `_le` systems (SNES, Genesis, PS1, N64, GBA, PSP)
-- `false` for `_be` systems (GCN, Wii)
+The second argument to 'getUint16' / 'getUint32' / 'getFloat32' is 'littleEndian':
+- 'true' for '_le' systems (SNES, Genesis, PS1, N64, GBA, PSP)
+- 'false' for '_be' systems (GCN, Wii)
 
 See [[Platform Quirks]] for per-system endianness details.
 
@@ -132,6 +132,6 @@ function onGameClosed() {
 
 ## Timing
 
-- `updateData` is called at the theme's configured polling rate. The default is ~5 Hz (every 200ms). Themes can set a custom rate via `pollingInterval` in `theme.json` (e.g. `1000` for 1 Hz). The effective rate may be capped by the console's `minPollingInterval` floor.
-- On page load, the app calls `updateData` with `isInitial = true`. If the function isn't defined yet (script still loading), the app retries after 300ms.
-- Keep your `updateData` handler fast. Avoid heavy DOM manipulation on every call. Diff against previous values and only update what changed.
+- 'updateData' is called at the theme's configured polling rate. The default is ~5 Hz (every 200ms). Themes can set a custom rate via 'pollingInterval' in 'theme.json' (e.g. '1000' for 1 Hz). The effective rate may be capped by the console's 'minPollingInterval' floor.
+- On page load, the app calls 'updateData' with 'isInitial = true'. If the function isn't defined yet (script still loading), the app retries after 300ms.
+- Keep your 'updateData' handler fast. Avoid heavy DOM manipulation on every call. Diff against previous values and only update what changed.

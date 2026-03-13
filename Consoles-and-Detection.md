@@ -29,7 +29,7 @@ EmuLnk identifies running games using the EMLKV2 binary protocol. The app sends 
 
 ## EMLKV2 Protocol
 
-The app sends 6 bytes: `0x45 0x4D 0x4C 0x4B 0x56 0x32` (ASCII `EMLKV2`).
+The app sends 6 bytes: '0x45 0x4D 0x4C 0x4B 0x56 0x32' (ASCII 'EMLKV2').
 
 The emulator responds with a JSON string:
 
@@ -47,7 +47,7 @@ The emulator responds with a JSON string:
 | `emulator` | string | Emulator identifier |
 | `game_id` | string | Game serial or title ID |
 | `game_hash` | string | MD5 hash of the ROM (or metadata composite for 3DS). Empty if hashing failed. |
-| `platform` | string | Console code (e.g. `GBA`, `NDS`, `GCN`) |
+| `platform` | string | Console code (e.g. 'GBA', 'NDS', 'GCN') |
 
 Timeout: 2000ms.
 
@@ -55,12 +55,12 @@ Timeout: 2000ms.
 
 The app resolves a profile using a 4-step pipeline:
 
-1. **Hash lookup**: Look up `game_hash` in `hashes.json`. If found, load the matched profile. Confidence: **MATCHED**.
-2. **Serial lookup**: Match `game_id` against profile `gameIds` lists. Confidence: **FALLBACK**.
-3. **Prefix match**: Try 4-char and 3-char prefixes of `game_id`, then filename matching. Confidence: **FALLBACK**.
+1. **Hash lookup**: Look up 'game_hash' in 'hashes.json'. If found, load the matched profile. Confidence: **MATCHED**.
+2. **Serial lookup**: Match 'game_id' against profile 'gameIds' lists. Confidence: **FALLBACK**.
+3. **Prefix match**: Try 4-char and 3-char prefixes of 'game_id', then filename matching. Confidence: **FALLBACK**.
 4. **Unknown**: No match found. No profile loaded, no data displayed.
 
-MATCHED means the ROM is known and the profile is exact. FALLBACK means the serial matched but the specific ROM variant is unverified (e.g. a ROM hack sharing the same serial as the vanilla game). Only data points marked `stable: true` are shown in FALLBACK mode.
+MATCHED means the ROM is known and the profile is exact. FALLBACK means the serial matched but the specific ROM variant is unverified (e.g. a ROM hack sharing the same serial as the vanilla game). Only data points marked 'stable: true' are shown in FALLBACK mode.
 
 ## Supported Systems
 
@@ -68,15 +68,15 @@ MATCHED means the ROM is known and the profile is exact. FALLBACK means the seri
 
 ## Platform-Prefix Protocol
 
-RetroArch-LNK prefixes the `game_id` with the platform name:
-- `SNES:SUPER METROID`
-- `Genesis:MK-1307`
+RetroArch-LNK prefixes the 'game_id' with the platform name:
+- 'SNES:SUPER METROID'
+- 'Genesis:MK-1307'
 
 The app splits on the colon to separate platform tag from serial.
 
 ## Adding New Systems
 
 1. Patch the emulator to implement the EMLKV2 UDP handler (respond to 6-byte magic with JSON).
-2. Add a `consoles.json` entry with the new console's package name and port.
+2. Add a 'consoles.json' entry with the new console's package name and port.
 3. Create a game profile.
 4. Build a theme.
