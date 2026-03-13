@@ -1,6 +1,6 @@
 ## Overview
 
-A profile is a JSON file mapping game memory addresses to named data points, stored in 'profiles/' and referenced by themes via 'targetProfileId'.
+A profile is a JSON file mapping game memory addresses to named data points, stored in `profiles/` and referenced by themes via `targetProfileId`.
 
 ## Profile Schema
 
@@ -21,7 +21,7 @@ A profile is a JSON file mapping game memory addresses to named data points, sto
 |-------|------|----------|-------------|
 | `id` | string | Yes | Unique identifier matching filename |
 | `name` | string | Yes | Human-readable game name |
-| `platform` | string | Yes | Console ID (e.g., 'SNES', 'N64', 'GCN') |
+| `platform` | string | Yes | Console ID (e.g., `SNES`, `N64`, `GCN`) |
 | `gameIds` | string[] | Yes | Game serial(s) for matching |
 | `dataPoints` | array | Yes | Memory addresses to read |
 | `macros` | array | No | Write operation sequences |
@@ -104,7 +104,7 @@ Each intermediate offset triggers pointer dereference. Maximum depth: **10 level
 }
 ```
 
-Use 'v' for raw value. Results appear in 'data.values.rotation_y' and raw in 'data.raw.rotation_y'.
+Use `v` for raw value. Results appear in `data.values.rotation_y` and raw in `data.raw.rotation_y`.
 
 ## DataPoint Fields
 
@@ -118,10 +118,10 @@ Use 'v' for raw value. Results appear in 'data.values.rotation_y' and raw in 'da
 | `offset` | string | For pointer | Single hex offset |
 | `offsets` | string[] | For pointer | Multi-level hex offsets |
 | `formula` | string | No | Transformation expression |
-| `stable` | boolean | No | If 'true', this data point is shown even in FALLBACK mode. Default 'false'. |
-| `bundle` | string | For bundle | Bundle name from the profile's 'bundles' map |
+| `stable` | boolean | No | If `true`, this data point is shown even in FALLBACK mode. Default `false`. |
+| `bundle` | string | For bundle | Bundle name from the profile's `bundles` map |
 
-Use either 'addresses' (static) or 'pointer' + 'offset'/'offsets' (dynamic), not both.
+Use either `addresses` (static) or `pointer` + `offset`/`offsets` (dynamic), not both.
 
 ## Data Types
 
@@ -136,14 +136,14 @@ Use either 'addresses' (static) or 'pointer' + 'offset'/'offsets' (dynamic), not
 | `float_be` | 4 | number | IEEE 754 float, big-endian |
 | `bytes` | any | string | Raw binary, Base64-encoded |
 
-Use '_be' for big-endian systems (GCN, Wii); use '_le' for others (SNES, Genesis, PS1, N64, NDS, GBA, NES, GB/GBC, PSP).
+Use `_be` for big-endian systems (GCN, Wii); use `_le` for others (SNES, Genesis, PS1, N64, NDS, GBA, NES, GB/GBC, PSP).
 
 ## Address Resolution
 
 Fallback chain for address lookup:
-1. Exact match (e.g., 'GZLE01')
-2. 4-character prefix (e.g., 'GZLE')
-3. 3-character prefix (e.g., 'GZL')
+1. Exact match (e.g., `GZLE01`)
+2. 4-character prefix (e.g., `GZLE`)
+3. 3-character prefix (e.g., `GZL`)
 4. Default fallback
 
 Useful for handling regional variants with a single profile.
@@ -178,7 +178,7 @@ Bundles group related memory addresses under a common base. Data points referenc
 }
 ```
 
-Resolution: 'base + offset = final address'.
+Resolution: `base + offset = final address`.
 
 ### Regional Base
 
@@ -217,11 +217,11 @@ The pointer chain is followed at runtime to find the base address. Data point of
 
 ### Legacy Format
 
-Profiles using the 'addresses' map format (without bundles) are still supported. Both formats can coexist in the same profile. New profiles should prefer bundles.
+Profiles using the `addresses` map format (without bundles) are still supported. Both formats can coexist in the same profile. New profiles should prefer bundles.
 
 ## Profile Inheritance
 
-A profile can extend another profile using the 'extends' field. The child inherits data points, bundles, and macros from the parent, and can override specific entries.
+A profile can extend another profile using the `extends` field. The child inherits data points, bundles, and macros from the parent, and can override specific entries.
 
 ```json
 {
@@ -240,7 +240,7 @@ A profile can extend another profile using the 'extends' field. The child inheri
 ### Merge Rules
 
 - **bundles**: Field-level merge. Child overrides parent bundles by key. Within a bundle, child fields override parent fields.
-- **dataPoints**: Override by 'id'. Unmatched parent data points are inherited. New child entries are appended.
+- **dataPoints**: Override by `id`. Unmatched parent data points are inherited. New child entries are appended.
 - **macros**: Same as dataPoints.
 - **gameIds**: NOT inherited. The child must define its own (or use hash-only detection).
 - **name**, **platform**: Child takes priority.
@@ -249,7 +249,7 @@ Maximum inheritance depth: 3.
 
 ## Formulas
 
-Transform raw memory values using expressions with 'v' as the raw value.
+Transform raw memory values using expressions with `v` as the raw value.
 
 **Supported operators:** +, -, *, /, %, ^ (power)
 
@@ -271,7 +271,7 @@ Formula errors return the original raw value.
 
 ## Macros
 
-Define multi-step write sequences triggered via 'emulink.runMacro(macroId)'.
+Define multi-step write sequences triggered via `emulink.runMacro(macroId)`.
 
 ```json
 {
@@ -296,7 +296,7 @@ Define multi-step write sequences triggered via 'emulink.runMacro(macroId)'.
 | `value` | string | Numeric string writes literal; non-numeric string reads current raw value |
 | `delay` | number | Milliseconds to wait |
 
-Steps execute sequentially. A step can contain 'varId' + 'value' (write), 'delay' (wait), or both.
+Steps execute sequentially. A step can contain `varId` + `value` (write), `delay` (wait), or both.
 
 ## Complete Example
 

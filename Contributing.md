@@ -17,9 +17,9 @@ Themes and profiles are submitted as pull requests to the [emulnk-repo](https://
 themes/{console}/{profileId}/{themeId}/
 ```
 
-- **'{console}'**: console code from 'consoles.json' (e.g. 'GCN', 'NDS', 'PSP')
-- **'{profileId}'**: profile ID from 'profiles/' (e.g. 'GZL', 'IPKE', 'MHFU')
-- **'{themeId}'**: theme ID in PascalCase, '{ProfileId}{Purpose}' (e.g. 'GZLNavigator', 'IPKETypeBadges')
+- **`{console}`**: console code from `consoles.json` (e.g. `GCN`, `NDS`, `PSP`)
+- **`{profileId}`**: profile ID from `profiles/` (e.g. `GZL`, `IPKE`, `MHFU`)
+- **`{themeId}`**: theme ID in PascalCase, `{ProfileId}{Purpose}` (e.g. `GZLNavigator`, `IPKETypeBadges`)
 
 ### Required Files
 
@@ -41,9 +41,9 @@ themes/{console}/{profileId}/{themeId}/
 
 ### Naming Conventions
 
-- **Theme ID** = folder name = 'id' in 'theme.json'. Use '{ProfileId}{Purpose}' in PascalCase.
-  - Examples: 'GZLNavigator', 'BPEPartyHUD', 'IPKEMoveEff', 'MH4UMonsterIntel'
-- **File names** should not contain spaces. Use lowercase with hyphens for assets (e.g. 'boss-icon.png').
+- **Theme ID** = folder name = `id` in `theme.json`. Use `{ProfileId}{Purpose}` in PascalCase.
+  - Examples: `GZLNavigator`, `BPEPartyHUD`, `IPKEMoveEff`, `MH4UMonsterIntel`
+- **File names** should not contain spaces. Use lowercase with hyphens for assets (e.g. `boss-icon.png`).
 
 ### Preview Image
 
@@ -52,9 +52,9 @@ themes/{console}/{profileId}/{themeId}/
 - Content: Screenshot of the theme in action with real game data
 - Keep file size reasonable (under 500KB)
 
-### Catalog Entry ('index.json' v2)
+### Catalog Entry (`index.json` v2)
 
-Add your theme under the matching game in 'index.json'. If the game doesn't exist yet, create a new game entry.
+Add your theme under the matching game in `index.json`. If the game doesn't exist yet, create a new game entry.
 
 ```json
 {
@@ -82,9 +82,9 @@ Add your theme under the matching game in 'index.json'. If the game doesn't exis
 Each **game** entry:
 | Field | Required | Description |
 |-------|----------|-------------|
-| `profileId` | Yes | Must match a file in 'profiles/' |
+| `profileId` | Yes | Must match a file in `profiles/` |
 | `name` | Yes | Full game name |
-| `console` | Yes | Console code from 'consoles.json' |
+| `console` | Yes | Console code from `consoles.json` |
 | `coverUrl` | No | Game cover image URL (falls back to console icon) |
 | `themes` | Yes | Array of theme entries |
 
@@ -95,7 +95,7 @@ Each **theme** entry:
 | `name` | Yes | Display name |
 | `author` | Yes | Author name |
 | `version` | Yes | Semver version |
-| `type` | Yes | 'theme', 'overlay', or 'bundle' |
+| `type` | Yes | `theme`, `overlay`, or `bundle` |
 | `tags` | Yes | Array of tag strings (see vocabulary below) |
 | `description` | Yes | 1-2 sentence description |
 | `minAppVersion` | Yes | Minimum app version required |
@@ -120,13 +120,13 @@ Each **theme** entry:
 
 When submitting an overlay or bundle theme:
 
-- Include all widget HTML files referenced in 'widgets[].src' in your theme folder.
-- Each widget HTML file must define 'updateData(base64Data, isInitial)' the same as 'index.html'.
+- Include all widget HTML files referenced in `widgets[].src` in your theme folder.
+- Each widget HTML file must define `updateData(base64Data, isInitial)` the same as `index.html`.
 - Preview image should show the overlay widgets on top of a game, so reviewers can see the intended layout.
 
-### 'theme.json' Fields
+### `theme.json` Fields
 
-The 'theme.json' manifest must include:
+The `theme.json` manifest must include:
 
 ```json
 {
@@ -139,38 +139,38 @@ The 'theme.json' manifest must include:
 }
 ```
 
-- 'id' must match the folder name
-- 'type' must be 'theme', 'overlay', or 'bundle'
-- 'targetConsole' must match the console directory
-- 'targetProfileId' must match the profile directory
+- `id` must match the folder name
+- `type` must be `theme`, `overlay`, or `bundle`
+- `targetConsole` must match the console directory
+- `targetProfileId` must match the profile directory
 
-### Widget Store ('widgets/' folder)
+### Widget Store (`widgets/` folder)
 
-Each 'themes/{console}/{profileId}/' directory has a 'widgets/' folder for the per-game widget store. Don't put theme files in it.
+Each `themes/{console}/{profileId}/` directory has a `widgets/` folder for the per-game widget store. Don't put theme files in it.
 
 ## Submitting a Profile
 
 ### File
 
-Place a single JSON file in 'profiles/':
+Place a single JSON file in `profiles/`:
 
 ```
 profiles/YOURID.json
 ```
 
-The file name should match the profile 'id' (e.g. 'SM.json' for 'id: "SM"').
+The file name should match the profile `id` (e.g. `SM.json` for `id: "SM"`).
 
 ### Requirements
 
 - Valid JSON with all required fields (see [[Profile Format]]).
-- 'gameIds' must accurately match the target game's serial(s).
+- `gameIds` must accurately match the target game's serial(s).
 - Addresses must be verified against the correct emulator core and game version.
-- Use 'default' address key for the most common version.
-- If the profile is for a ROM hack that shares most addresses with an existing game, use 'extends' to inherit from the base profile instead of duplicating everything. See [[Profile Format#Profile Inheritance]].
+- Use `default` address key for the most common version.
+- If the profile is for a ROM hack that shares most addresses with an existing game, use `extends` to inherit from the base profile instead of duplicating everything. See [[Profile Format#Profile Inheritance]].
 
 ## Submitting a ROM Hash
 
-ROM hashes let EmuLnk identify specific ROM versions and ROM hacks. Hashes are stored in 'hashes.json' at the repo root.
+ROM hashes let EmuLnk identify specific ROM versions and ROM hacks. Hashes are stored in `hashes.json` at the repo root.
 
 ### Format
 
@@ -198,15 +198,15 @@ Multiple hashes can point to the same profile (e.g. v1.0 and v1.1 of a hack with
 1. Load the ROM in a patched emulator.
 2. Open EmuLnk with dev mode enabled.
 3. The ROM hash is shown on the launcher screen.
-4. Add the hash to 'hashes.json' and submit a PR.
+4. Add the hash to `hashes.json` and submit a PR.
 
 ### ROM Hack Profiles
 
 If your ROM hack has different memory addresses from the base game:
 
-1. Create a new profile with 'extends' set to the base profile ID.
+1. Create a new profile with `extends` set to the base profile ID.
 2. Override only the changed bundles or data points.
-3. Add the ROM hash to 'hashes.json' pointing to your new profile.
+3. Add the ROM hash to `hashes.json` pointing to your new profile.
 
 ## Review Criteria
 
@@ -220,7 +220,7 @@ Pull requests are reviewed for:
 ### Safety
 - **No external network requests.** Themes must work fully offline. No CDN scripts, API calls, or analytics.
 - **No path traversal.** File references must stay within the theme directory.
-- **No malicious writes.** Bridge writes ('emulink.write', 'emulink.writeVar') must be intentional and documented. Don't write to arbitrary addresses.
+- **No malicious writes.** Bridge writes (`emulink.write`, `emulink.writeVar`) must be intentional and documented. Don't write to arbitrary addresses.
 
 ### Size
 - Total theme folder size should be under **2MB**.
@@ -230,32 +230,32 @@ Pull requests are reviewed for:
 ### Quality
 - Theme should be functional and provide real value to the player.
 - UI should be readable and well-organized.
-- Handle 'isConnected: false' and 'onGameClosed()' gracefully.
+- Handle `isConnected: false` and `onGameClosed()` gracefully.
 
 ## Banned Patterns
 
-CI runs 'pnpm validate' on every pull request. The following patterns are banned in theme source files (JS, TS, HTML, Svelte):
+CI runs `pnpm validate` on every pull request. The following patterns are banned in theme source files (JS, TS, HTML, Svelte):
 
 ### Network APIs
 
 Themes must work fully offline. These are banned:
 
-- 'fetch()', 'XMLHttpRequest', 'new WebSocket', 'new EventSource', 'navigator.sendBeacon'
+- `fetch()`, `XMLHttpRequest`, `new WebSocket`, `new EventSource`, `navigator.sendBeacon`
 
 ### Dynamic Code Execution
 
-- 'eval()', 'document.write()'
-- 'setTimeout' / 'setInterval' with string arguments (use function references instead)
+- `eval()`, `document.write()`
+- `setTimeout` / `setInterval` with string arguments (use function references instead)
 
 ### Client-Side Storage
 
-Themes must use 'emulink.save()' for persistence. These are banned:
+Themes must use `emulink.save()` for persistence. These are banned:
 
-- 'localStorage', 'sessionStorage', 'IndexedDB', 'document.cookie'
+- `localStorage`, `sessionStorage`, `IndexedDB`, `document.cookie`
 
 ### External Resources
 
-No external URLs in 'src' or 'href' attributes. Bundle all assets locally.
+No external URLs in `src` or `href` attributes. Bundle all assets locally.
 
 ### Escape Hatch
 
@@ -266,7 +266,7 @@ If a banned pattern is a false positive, add a comment on the same line:
 localStorage.getItem('key');
 ```
 
-The validator skips any line containing '// emulink-allow:'.
+The validator skips any line containing `// emulink-allow:`.
 
 ## Framework Policy
 
@@ -284,40 +284,40 @@ Allowed frameworks:
 
 ## Bundle Size
 
-Theme bundles (JS + CSS + HTML) must be under **500 KB**. A warning is issued at 400 KB. For TypeScript themes, the limit applies to the 'dist/' output after building.
+Theme bundles (JS + CSS + HTML) must be under **500 KB**. A warning is issued at 400 KB. For TypeScript themes, the limit applies to the `dist/` output after building.
 
 ## Testing Checklist
 
 Before submitting, verify:
 
 - [ ] Theme loads without JavaScript errors (check debug console).
-- [ ] 'updateData()' handles first call ('isInitial = true') correctly.
+- [ ] `updateData()` handles first call (`isInitial = true`) correctly.
 - [ ] Data displays correctly when the game is running.
-- [ ] 'onGameClosed()' resets the UI appropriately.
+- [ ] `onGameClosed()` resets the UI appropriately.
 - [ ] All settings toggles work and persist across reloads.
 - [ ] Theme renders correctly in both portrait and landscape.
 - [ ] Safe area padding prevents content from being hidden behind the overlay.
 - [ ] No external network requests (test in airplane mode with local files).
 - [ ] Preview image is included and representative.
-- [ ] 'theme.json' is valid and all fields are correct.
+- [ ] `theme.json` is valid and all fields are correct.
 - [ ] Profile addresses verified with actual gameplay (if submitting a new profile).
 - [ ] Overlay widgets render at default size and position (if overlay/bundle).
 - [ ] Widgets are draggable and resizable in edit mode (if overlay/bundle).
 - [ ] Widget HTML handles transparent background correctly (if overlay/bundle).
-- [ ] 'theme.json' 'id' matches folder name.
-- [ ] 'targetConsole' matches console directory.
-- [ ] 'targetProfileId' matches profile directory.
+- [ ] `theme.json` `id` matches folder name.
+- [ ] `targetConsole` matches console directory.
+- [ ] `targetProfileId` matches profile directory.
 - [ ] Tags use only allowed vocabulary values.
 
 ## Dev Mode Testing
 
 The fastest way to iterate:
 
-1. Clone the 'emulnk-repo' locally.
-2. Start the dev server: 'pnpm dev' (provides '/__dev_reload' and '/__dev_sync')
+1. Clone the `emulnk-repo` locally.
+2. Start the dev server: `pnpm dev` (provides `/__dev_reload` and `/__dev_sync`)
 3. Enable dev mode in EmuLnk and point to your server.
 4. Edit files on your PC. The theme hot-reloads on your phone within 1 second.
-5. Use 'emulink.log()' and 'console.log()' for debugging.
+5. Use `emulink.log()` and `console.log()` for debugging.
 6. Once everything works, submit your PR.
 
 ## Build Scripts
@@ -335,9 +335,9 @@ The fastest way to iterate:
 
 ## Starters
 
-The 'starters/' directory contains copy-and-go templates for new themes. Run 'pnpm new' to scaffold from a starter. Available templates: vanilla-js, vanilla-ts, svelte, lit, solid, preact-signals.
+The `starters/` directory contains copy-and-go templates for new themes. Run `pnpm new` to scaffold from a starter. Available templates: vanilla-js, vanilla-ts, svelte, lit, solid, preact-signals.
 
-The BPEPartyHUD example theme is implemented in 6 frameworks (vanilla JS, TypeScript, Svelte, Lit, Solid, Signals) in the 'starters/' directory, serving as reference implementations for each allowed framework.
+The BPEPartyHUD example theme is implemented in 6 frameworks (vanilla JS, TypeScript, Svelte, Lit, Solid, Signals) in the `starters/` directory, serving as reference implementations for each allowed framework.
 
 ## Questions?
 

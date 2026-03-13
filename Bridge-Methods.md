@@ -1,7 +1,7 @@
-The 'emulink' JavaScript object is injected into the WebView and provides methods for themes to interact with the emulator and the app.
+The `emulink` JavaScript object is injected into the WebView and provides methods for themes to interact with the emulator and the app.
 
-> **Overlay Widgets:** Overlay widgets use a lightweight bridge. Available: 'write()', 'writeVar()', 'runMacro()', 'vibrate()', 'playSound()', 'log()'.
-> Not available in overlays: 'save()', 'exit()', 'openSettings()'.
+> **Overlay Widgets:** Overlay widgets use a lightweight bridge. Available: `write()`, `writeVar()`, `runMacro()`, `vibrate()`, `playSound()`, `log()`.
+> Not available in overlays: `save()`, `exit()`, `openSettings()`.
 
 ## Memory Write
 
@@ -11,7 +11,7 @@ Writes a value directly to emulator memory.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `address` | string | Hex address (e.g. '0x09C2'). |
+| `address` | string | Hex address (e.g. `0x09C2`). |
 | `size` | number | Byte size: 1, 2, or 4. |
 | `value` | number | Integer value to write. |
 
@@ -28,7 +28,7 @@ Writes a value to a named data point from the active profile. The app resolves t
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `varId` | string | Data point ID from the profile (e.g. 'energy'). |
+| `varId` | string | Data point ID from the profile (e.g. `energy`). |
 | `value` | number | Integer value to write. |
 
 ```javascript
@@ -36,7 +36,7 @@ Writes a value to a named data point from the active profile. The app resolves t
 emulink.writeVar("energy", 1499);
 ```
 
-**Rate limit:** Same 30/sec limit shared with 'write()'.
+**Rate limit:** Same 30/sec limit shared with `write()`.
 
 ## Macros
 
@@ -46,7 +46,7 @@ Executes a named macro from the active profile. Macros are multi-step write sequ
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `macroId` | string | Macro ID from the profile's 'macros' array. |
+| `macroId` | string | Macro ID from the profile's `macros` array. |
 
 ```javascript
 emulink.runMacro("max_health");
@@ -77,7 +77,7 @@ Plays an audio file from the theme's directory.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `fileName` | string | File name relative to the theme folder (e.g. 'alert.mp3'). |
+| `fileName` | string | File name relative to the theme folder (e.g. `alert.mp3`). |
 
 ```javascript
 emulink.playSound("alert.mp3");
@@ -87,17 +87,17 @@ emulink.playSound("alert.mp3");
 
 In dev mode, sound files are fetched from the dev server over HTTP. In normal mode, they're loaded from the local theme directory.
 
-Path traversal is blocked. File names containing '..' or '/' prefixes are rejected.
+Path traversal is blocked. File names containing `..` or `/` prefixes are rejected.
 
 ## Settings & UI
 
 ### emulink.save(key, value)
 
-Persists a theme setting. Saved to '{themeId}.json' in the saves directory. The saved value will appear in 'data.settings' on subsequent 'updateData' calls and across sessions.
+Persists a theme setting. Saved to `{themeId}.json` in the saves directory. The saved value will appear in `data.settings` on subsequent `updateData` calls and across sessions.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `key` | string | Setting ID (must match a setting defined in 'theme.json'). |
+| `key` | string | Setting ID (must match a setting defined in `theme.json`). |
 | `value` | string | New value. |
 
 ```javascript
@@ -134,7 +134,7 @@ Writes a message to the app's debug log. Visible in the debug console within the
 emulink.log("Player HP: " + hp);
 ```
 
-Standard 'console.log()' output is also captured and shown in the debug log with '[JS]' prefix.
+Standard `console.log()` output is also captured and shown in the debug log with `[JS]` prefix.
 
 ## Summary Table
 

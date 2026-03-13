@@ -1,4 +1,4 @@
-A theme is a folder containing at minimum 'theme.json' and 'index.html'.
+A theme is a folder containing at minimum `theme.json` and `index.html`.
 
 ## File Structure
 
@@ -72,15 +72,15 @@ MyTheme/
 
 ### Theme Types
 
-EmuLnk supports three theme types, controlled by the 'type' field:
+EmuLnk supports three theme types, controlled by the `type` field:
 
-- **'theme'** (default): A full-screen dashboard rendered on the second screen. This is the standard theme type. If 'type' is omitted, the theme is treated as a regular full-screen theme.
-- **'overlay'**: Floating widgets rendered on top of the game on the primary screen. Overlay themes must define a 'widgets' array. They do not use 'index.html' as an entry point; each widget has its own HTML file.
-- **'bundle'**: Combines a full-screen dashboard theme ('index.html') with floating overlay widgets ('widgets' array). The dashboard renders on the second screen while widgets float over the game.
+- **`theme`** (default): A full-screen dashboard rendered on the second screen. This is the standard theme type. If `type` is omitted, the theme is treated as a regular full-screen theme.
+- **`overlay`**: Floating widgets rendered on top of the game on the primary screen. Overlay themes must define a `widgets` array. They do not use `index.html` as an entry point; each widget has its own HTML file.
+- **`bundle`**: Combines a full-screen dashboard theme (`index.html`) with floating overlay widgets (`widgets` array). The dashboard renders on the second screen while widgets float over the game.
 
 ### Widget Config
 
-Overlay and bundle themes define their floating widgets in the 'widgets' array. Each entry describes a single draggable panel:
+Overlay and bundle themes define their floating widgets in the `widgets` array. Each entry describes a single draggable panel:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -97,9 +97,9 @@ Overlay and bundle themes define their floating widgets in the 'widgets' array. 
 | `minHeight` | int | No | Minimum height in dp (default: `60`). |
 | `screenTarget` | string | No | `"primary"` or `"secondary"`. Selects which screen to render on in dual-screen mode (default: `"primary"`). |
 
-Each widget HTML file must define 'updateData(base64Data, isInitial)' just like a full theme's 'index.html'. Widgets receive the same data payload.
+Each widget HTML file must define `updateData(base64Data, isInitial)` just like a full theme's `index.html`. Widgets receive the same data payload.
 
-> **Note:** Overlay widgets use a lightweight bridge. Available: 'write()', 'writeVar()', 'runMacro()', 'vibrate()', 'playSound()', 'log()'. Only 'save()', 'exit()', and 'openSettings()' are unavailable. See [[Bridge Methods]] for details.
+> **Note:** Overlay widgets use a lightweight bridge. Available: `write()`, `writeVar()`, `runMacro()`, `vibrate()`, `playSound()`, `log()`. Only `save()`, `exit()`, and `openSettings()` are unavailable. See [[Bridge Methods]] for details.
 
 #### Example: Overlay theme.json
 
@@ -168,7 +168,7 @@ Each widget HTML file must define 'updateData(base64Data, isInitial)' just like 
 }
 ```
 
-A bundle theme also requires 'index.html' for the full-screen dashboard, in addition to the widget HTML files.
+A bundle theme also requires `index.html` for the full-screen dashboard, in addition to the widget HTML files.
 
 ### meta Object
 
@@ -183,7 +183,7 @@ A bundle theme also requires 'index.html' for the full-screen dashboard, in addi
 
 ### Settings
 
-Settings appear in the theme's settings dialog (opened via the overlay gear icon or 'emulink.openSettings()'). Changed values are persisted across sessions.
+Settings appear in the theme's settings dialog (opened via the overlay gear icon or `emulink.openSettings()`). Changed values are persisted across sessions.
 
 #### Setting Fields
 
@@ -197,13 +197,13 @@ Settings appear in the theme's settings dialog (opened via the overlay gear icon
 
 #### Setting Types
 
-- **'toggle'**: Boolean switch. Values: 'true' or 'false'.
-- **'color'**: Color picker. Values: hex strings like '#6A5ACD'.
-- **'select'**: Dropdown. Values: one of the strings from the 'options' array.
+- **`toggle`**: Boolean switch. Values: `true` or `false`.
+- **`color`**: Color picker. Values: hex strings like `#6A5ACD`.
+- **`select`**: Dropdown. Values: one of the strings from the `options` array.
 
 ### Reading Settings in Your Theme
 
-Settings arrive in every 'updateData()' call as 'data.settings':
+Settings arrive in every `updateData()` call as `data.settings`:
 
 ```javascript
 function updateData(base64Data, isInitial) {
@@ -215,11 +215,11 @@ function updateData(base64Data, isInitial) {
 }
 ```
 
-Use 'emulink.save(key, value)' to persist a setting change from JavaScript (e.g. after a user interaction within the theme itself).
+Use `emulink.save(key, value)` to persist a setting change from JavaScript (e.g. after a user interaction within the theme itself).
 
 ### Polling Interval
 
-By default, EmuLnk polls emulator memory at 200ms (~5 Hz). Themes can request a different rate by setting 'pollingInterval' in 'theme.json':
+By default, EmuLnk polls emulator memory at 200ms (~5 Hz). Themes can request a different rate by setting `pollingInterval` in `theme.json`:
 
 ```json
 {
@@ -235,11 +235,11 @@ The effective polling rate is resolved as:
 max(console.minPollingInterval, theme.pollingInterval)
 ```
 
-clamped to **50-5000ms**. If a console defines a 'minPollingInterval' floor (see [[Consoles and Detection]]), the app will never poll faster than the console allows. If the theme omits 'pollingInterval', the default 200ms is used.
+clamped to **50-5000ms**. If a console defines a `minPollingInterval` floor (see [[Consoles and Detection]]), the app will never poll faster than the console allows. If the theme omits `pollingInterval`, the default 200ms is used.
 
 ## index.html Requirements
 
-The HTML file must define at least the 'updateData' function as a global:
+The HTML file must define at least the `updateData` function as a global:
 
 ```javascript
 function updateData(base64Data, isInitial) {

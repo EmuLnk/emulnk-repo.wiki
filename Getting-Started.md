@@ -7,11 +7,11 @@
    - **PPSSPP-LNK**: for PSP
    - **melonDS-LNK**: for NDS
    - **Azahar-LNK**: for 3DS
-3. Both apps must be on the same device (communication is via 'localhost' UDP).
+3. Both apps must be on the same device (communication is via `localhost` UDP).
 
 ## Folder Structure
 
-EmuLnk stores its data under 'Documents/EmuLink/' on your device:
+EmuLnk stores its data under `Documents/EmuLink/` on your device:
 
 ```
 Documents/EmuLink/
@@ -58,7 +58,7 @@ Dev mode lets you develop themes on your PC and hot-reload them on your phone.
 ### Setup
 
 1. In EmuLnk settings, enable **Dev Mode**.
-2. Set the **Dev Server URL** to your PC's IP and port (e.g. 'http://192.168.1.100:5173').
+2. Set the **Dev Server URL** to your PC's IP and port (e.g. `http://192.168.1.100:5173`).
 3. On your PC, start the dev server:
 
 ```
@@ -70,19 +70,19 @@ pnpm dev
 
 ### Hot Reload
 
-In dev mode, the WebView polls the dev server's '/__dev_reload' endpoint every second. When the server reports a newer modification timestamp for the theme directory, all widgets auto-reload.
+In dev mode, the WebView polls the dev server's `/__dev_reload` endpoint every second. When the server reports a newer modification timestamp for the theme directory, all widgets auto-reload.
 
 ### Bulk Sync
 
-The dev server exposes a '/__dev_sync' endpoint that returns a ZIP of the entire repo (wrapped in a 'dev/' root folder). When dev mode is on, pressing the app's sync button hits this endpoint instead of the normal GitHub download, replacing your local EmuLnk content directory with the ZIP contents. **Note:** any local-only files not present in the repo (e.g. user-created profiles) will be removed during sync.
+The dev server exposes a `/__dev_sync` endpoint that returns a ZIP of the entire repo (wrapped in a `dev/` root folder). When dev mode is on, pressing the app's sync button hits this endpoint instead of the normal GitHub download, replacing your local EmuLnk content directory with the ZIP contents. **Note:** any local-only files not present in the repo (e.g. user-created profiles) will be removed during sync.
 
 Use **hot reload** for iterating on a single theme (instant, no sync needed). Use **bulk sync** when you've added or removed files, updated profiles, or need the full directory structure refreshed on the device.
 
 ### Debug Console
 
-JavaScript 'console.log()' output is captured and shown in the app's debug log. The 'emulink.log()' bridge method also writes to this log.
+JavaScript `console.log()` output is captured and shown in the app's debug log. The `emulink.log()` bridge method also writes to this log.
 
-In debug builds, Chrome DevTools remote debugging is enabled. Connect via 'chrome://inspect' on your PC.
+In debug builds, Chrome DevTools remote debugging is enabled. Connect via `chrome://inspect` on your PC.
 
 ## Dev Environment Setup
 
@@ -90,9 +90,9 @@ In debug builds, Chrome DevTools remote debugging is enabled. Connect via 'chrom
 
 The dev server supports both TypeScript and vanilla themes:
 
-- **Single theme with HMR:** 'pnpm dev --theme MyTheme' launches Vite with hot module replacement for the specified theme.
-- **Plain mode:** 'pnpm dev' serves the full repo without HMR, providing '/__dev_reload' and '/__dev_sync' endpoints for EmuLnk.
-- **Fixed port:** 'pnpm dev --port 5175' locks the server to a specific port (avoids port drift across restarts). The default is 5173.
+- **Single theme with HMR:** `pnpm dev --theme MyTheme` launches Vite with hot module replacement for the specified theme.
+- **Plain mode:** `pnpm dev` serves the full repo without HMR, providing `/__dev_reload` and `/__dev_sync` endpoints for EmuLnk.
+- **Fixed port:** `pnpm dev --port 5175` locks the server to a specific port (avoids port drift across restarts). The default is 5173.
 
 ### Windows Firewall
 
@@ -111,7 +111,7 @@ The dev server must run from **PowerShell (native Windows)**, not WSL2. WSL2's N
 Debug builds have WebView debugging enabled. To inspect your theme live:
 
 1. Connect your phone to your PC via USB (with USB debugging on).
-2. Open 'chrome://inspect' in Chrome on your PC.
+2. Open `chrome://inspect` in Chrome on your PC.
 3. Your theme's WebView appears under "Remote Target" - click "inspect" to open DevTools.
 
 This gives you the full Chrome DevTools experience: console, DOM inspector, CSS editing, network tab, and breakpoints, all running against real game data.
@@ -127,7 +127,7 @@ For development without constantly looking at your phone:
 
 Create a minimal theme to verify everything works.
 
-### 1. Create 'theme.json'
+### 1. Create `theme.json`
 
 ```json
 {
@@ -146,7 +146,7 @@ Create a minimal theme to verify everything works.
 }
 ```
 
-### 2. Create 'index.html'
+### 2. Create `index.html`
 
 ```html
 <!DOCTYPE html>
@@ -193,7 +193,7 @@ Create a minimal theme to verify everything works.
 
 ### 3. Deploy
 
-- **Dev mode:** Place the folder at 'emulnk-repo/themes/{Console}/{ProfileId}/MyFirstTheme/' on your PC and start the dev server.
-- **Local:** Copy the 'MyFirstTheme/' folder to 'Documents/EmuLink/themes/' on your device.
+- **Dev mode:** Place the folder at `emulnk-repo/themes/{Console}/{ProfileId}/MyFirstTheme/` on your PC and start the dev server.
+- **Local:** Copy the `MyFirstTheme/` folder to `Documents/EmuLink/themes/` on your device.
 
 Load Super Metroid in RetroArch-LNK, open EmuLnk, and select your theme.

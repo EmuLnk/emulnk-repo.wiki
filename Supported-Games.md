@@ -17,7 +17,7 @@ Games with EmuLnk profiles. Each profile maps memory addresses for a specific ga
 
 ### Columns
 
-- **Profile**: the profile ID, matches the file in 'profiles/' (e.g. 'profiles/GZL.json')
+- **Profile**: the profile ID, matches the file in `profiles/` (e.g. `profiles/GZL.json`)
 - **Region**: which ROM region(s) the profile supports
 - **Game IDs**: ROM serial or header string the app uses to auto-detect the game
 - **Verified**: checked if tested on real hardware or confirmed working on the target emulator

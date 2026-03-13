@@ -6,14 +6,14 @@ EmuLnk is a companion app for retro game emulators. It reads live game memory ov
 - [[Getting Started]]:Install, configure, and run your first theme
 
 **Theme Development**
-- [[Theme Format]]:'theme.json' schema and file structure
-- [[Theme API]]:The 'updateData()' / 'onGameClosed()' contract
-- [[Bridge Methods]]:JavaScript bridge reference ('emulink.*')
+- [[Theme Format]]:`theme.json` schema and file structure
+- [[Theme API]]:The `updateData()` / `onGameClosed()` contract
+- [[Bridge Methods]]:JavaScript bridge reference (`emulink.*`)
 - [[WebView and CSS Guide]]:Android WebView constraints and CSS patterns
 
 **Profile Development**
 - [[Profile Format]]:Profile JSON schema, data types, pointers, formulas, macros
-- [[Consoles and Detection]]:'consoles.json' and game identification
+- [[Consoles and Detection]]:`consoles.json` and game identification
 - [[Platform Quirks]]:Per-system memory layout notes for profile authors
 
 **Reference**

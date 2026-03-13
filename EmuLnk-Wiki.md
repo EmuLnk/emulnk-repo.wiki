@@ -29,11 +29,11 @@ Themes can also write back to game memory, execute macros, play sounds, and vibr
 ## Wiki Pages
 
 - **[[Getting Started]]**:Install, configure, and run your first theme
-- **[[Theme Format]]**:'theme.json' schema and file structure
-- **[[Theme API]]**:The 'updateData()' / 'onGameClosed()' contract
-- **[[Bridge Methods]]**:JavaScript bridge reference ('emulink.*')
+- **[[Theme Format]]**:`theme.json` schema and file structure
+- **[[Theme API]]**:The `updateData()` / `onGameClosed()` contract
+- **[[Bridge Methods]]**:JavaScript bridge reference (`emulink.*`)
 - **[[Profile Format]]**:Profile JSON schema, data types, pointers, formulas, macros
-- **[[Consoles and Detection]]**:'consoles.json' and game identification
+- **[[Consoles and Detection]]**:`consoles.json` and game identification
 - **[[Platform Quirks]]**:Per-system memory layout notes for profile authors
 - **[[WebView and CSS Guide]]**:Android WebView constraints and CSS patterns
 - **[[Contributing]]**:How to submit themes and profiles
