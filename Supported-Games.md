@@ -5,6 +5,8 @@ Games with EmuLnk profiles. Each profile maps memory addresses for a specific ga
 | The Legend of Zelda: The Wind Waker | GZL | GCN | US, PAL | `GZLE01`, `GZLP01` | |
 | Pokemon Crystal | PMC | GBC | US | `PM_CRYSTAL` | |
 | Pokemon Emerald | BPE | GBA | US | `BPEE` | |
+| Pokemon FireRed | BPRE | GBA | US | `BPRE` | |
+| Pokemon LeafGreen | BPGE | GBA | US | `BPGE` | |
 | Pokemon Lazarus | lazarus_v2 | GBA | US | (hash-based) | |
 | Pokemon HeartGold | IPKE | NDS | US | `IPKE` | |
 | Monster Hunter 4 Ultimate | MH4U | 3DS | US | `0004000000126300` | |
