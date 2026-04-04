@@ -16,7 +16,7 @@
 - [[Consoles and Detection]]
 - [[Platform Quirks]]
 
-**Fork Development**
+**Emulator Integration**
 - [[Batch Protocol]]
 
 **Reference**
