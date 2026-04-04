@@ -27,6 +27,8 @@ A profile is a JSON file mapping game memory addresses to named data points, sto
 | `macros` | array | No | Write operation sequences |
 | `extends` | string | No | Parent profile ID for inheritance (see Profile Inheritance) |
 | `bundles` | object | No | Named memory group definitions (see Bundles) |
+| `transforms` | array | No | Transform pipeline converting raw blobs to structured data (see Transforms) |
+| `credits` | array | No | Attribution for data sources (see Credits) |
 
 ## Data Points
 
@@ -148,6 +150,28 @@ Fallback chain for address lookup:
 
 Useful for handling regional variants with a single profile.
 
+## Credits
+
+Attribution for data sources used in the profile.
+
+```json
+{
+  "credits": [
+    {
+      "name": "pret/pokeemerald",
+      "url": "https://github.com/pret/pokeemerald",
+      "reason": "Memory addresses, offsets, and struct layouts"
+    }
+  ]
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `name` | string | Source name or project |
+| `url` | string | Link to the source |
+| `reason` | string | What was used from this source |
+
 ## Bundles
 
 Bundles group related memory addresses under a common base. Data points reference a bundle name and an offset. When a ROM hack shifts a memory region, only the bundle base needs updating.
@@ -214,6 +238,28 @@ For platforms with dynamic memory (3DS, PSP):
 ```
 
 The pointer chain is followed at runtime to find the base address. Data point offsets are added to the resolved base.
+
+### Poll Rate
+
+Each bundle can set a `pollRate` that controls how often the app reads its data points:
+
+```json
+{
+  "bundles": {
+    "rom_data":  { "base": "0x08300000", "pollRate": "low" },
+    "battle":    { "base": "0x02022FEC", "pollRate": "medium" },
+    "player_pos": { "base": "0x02037350", "pollRate": "high" }
+  }
+}
+```
+
+| Value | Interval | When to use |
+|-------|----------|-------------|
+| `"high"` | 50 ms | Real-time data (position, frame counters) |
+| `"medium"` | 200 ms | Turn-based data (battle state, menus) |
+| `"low"` | 1000 ms | Static or rarely changing data (ROM tables, save blocks) |
+
+Omitting `pollRate` defaults to the theme's polling interval (usually 200 ms). The app launches a separate polling loop per tier, each batching its own addresses into one read.
 
 ### Legacy Format
 
@@ -297,6 +343,41 @@ Define multi-step write sequences triggered via `emulink.runMacro(macroId)`.
 | `delay` | number | Milliseconds to wait |
 
 Steps execute sequentially. A step can contain `varId` + `value` (write), `delay` (wait), or both.
+
+## Transforms
+
+Transforms convert raw `bytes` blobs into structured data (arrays, objects) before the theme sees them. They run in the WebView, not the app, so no Kotlin changes are needed.
+
+```json
+{
+  "transforms": [
+    {
+      "id": "rom_tables",
+      "inputs": ["species_names_rom_0", "species_names_rom_1", "natdex_table_rom"]
+    },
+    {
+      "id": "party",
+      "inputs": ["party_data", "party_count"],
+      "after": ["rom_tables"]
+    },
+    {
+      "id": "battle",
+      "inputs": ["battle_mons", "battle_flags", "in_battle"],
+      "after": ["rom_tables"]
+    }
+  ]
+}
+```
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | Yes | Output key merged into `values` (e.g. `values.party`) |
+| `inputs` | string[] | Yes | Data point IDs this transform reads |
+| `after` | string[] | No | Transform IDs that must run first |
+
+The `after` field creates a dependency chain. The SDK runs transforms in topological order and caches results when inputs haven't changed. Cycles are detected and rejected.
+
+Themes must register matching SDK transform functions. See [[SDK Transforms]] for how to use them.
 
 ## Complete Example
 

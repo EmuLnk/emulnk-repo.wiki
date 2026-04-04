@@ -97,6 +97,12 @@ import type { EmuLnkPayload, ThemeCallbacks, WriteSize } from "@emulink/sdk";
 | `ThemeCallbacks<T>` | Object passed to `registerTheme` containing `onUpdate` and optional `onGameClosed` |
 | `WriteSize` | `1 \| 2 \| 4` |
 
+## Transforms
+
+The SDK includes a transforms pipeline that converts raw memory blobs into structured data (typed arrays, objects) before your `onUpdate` fires. This eliminates manual binary parsing in themes.
+
+See [[SDK Transforms]] for the full guide, including available Gen 3 transforms, the anti-flicker pattern, and how to write your own.
+
 ## When to Use the SDK
 
 - **Bundled themes** (TypeScript, Svelte, Lit, Solid, Preact Signals) benefit from the SDK's type safety, auto-completion, and cleaner code.

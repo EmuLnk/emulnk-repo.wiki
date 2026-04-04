@@ -68,6 +68,8 @@ MyTheme/
 | `pollingInterval` | integer | No | Preferred memory polling rate in milliseconds. Default `200` (~5 Hz). See [Polling Interval](#polling-interval). |
 | `settings` | array | No | User-configurable settings shown in the settings dialog. |
 | `screenTarget` | string | No | `"primary"` or `"secondary"`. Controls which display renders the theme in dual-screen mode. Themes default to `"secondary"`, overlays to `"primary"`. |
+| `uses` | string[] | No | Bundle names or data point IDs this theme reads. Omit to read everything. See [Selective Reads](#selective-reads). |
+| `credits` | array | No | Attribution array: `[{ "name", "url", "reason" }]`. Same schema as profile credits. |
 | `widgets` | array | For overlay/bundle | Widget definitions for floating overlay panels. |
 
 ### Theme Types
@@ -194,6 +196,8 @@ Settings appear in the theme's settings dialog (opened via the overlay gear icon
 | `type` | string | Yes | One of: `"toggle"`, `"color"`, `"select"`. |
 | `default` | string | Yes | Default value as a string. |
 | `options` | array | For `select` | Array of `{ "value": "...", "label": "..." }` objects. |
+| `category` | string | No | Groups settings under a heading in the dialog (e.g. `"Party"`, `"Battle"`). |
+| `hidden` | boolean | No | If `true`, the setting is not shown in the dialog. Useful for internal state persisted via `emulink.save()`. |
 
 #### Setting Types
 
@@ -236,6 +240,20 @@ max(console.minPollingInterval, theme.pollingInterval)
 ```
 
 clamped to **50-5000ms**. If a console defines a `minPollingInterval` floor (see [[Consoles and Detection]]), the app will never poll faster than the console allows. If the theme omits `pollingInterval`, the default 200ms is used.
+
+## Selective Reads
+
+The `uses` field tells the app which data to poll, skipping everything else. This improves performance on profiles with many data points.
+
+```json
+{
+  "uses": ["party", "battle", "save1_region", "rom_species_names"]
+}
+```
+
+Values can be bundle names or individual data point IDs. Both are checked. If `uses` is omitted, all data points are read (backwards compatible).
+
+For a profile with 40+ data points, a party-only theme that declares `"uses": ["party"]` drops to just a few reads per cycle.
 
 ## index.html Requirements
 
