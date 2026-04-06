@@ -77,6 +77,7 @@ The app splits on the colon to separate platform tag from serial.
 ## Adding New Systems
 
 1. Patch the emulator to implement the EMLKV2 UDP handler (respond to 6-byte magic with JSON).
-2. Add a `consoles.json` entry with the new console's package name and port.
-3. Create a game profile.
-4. Build a theme.
+2. Implement the batch EL handler for memory reads (see [[Batch Protocol]]).
+3. Add a `consoles.json` entry with the new console's package name and port.
+4. Create a game profile.
+5. Build a theme.

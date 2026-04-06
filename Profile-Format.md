@@ -259,7 +259,7 @@ Each bundle can set a `pollRate` that controls how often the app reads its data 
 | `"medium"` | 200 ms | Turn-based data (battle state, menus) |
 | `"low"` | 1000 ms | Static or rarely changing data (ROM tables, save blocks) |
 
-Omitting `pollRate` defaults to the theme's polling interval (usually 200 ms). The app launches a separate polling loop per tier, each batching its own addresses into one read.
+Omitting `pollRate` defaults to the theme's polling interval (usually 200 ms). The app launches a separate polling loop per tier, each batching its own addresses into one read (see [[Batch Protocol]]).
 
 ### Legacy Format
 

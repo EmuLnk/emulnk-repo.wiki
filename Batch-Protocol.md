@@ -28,6 +28,8 @@ Total size: `4 + N * 8` bytes.
 
 Entries with read errors return `len = 0` (no data bytes follow).
 
+The response count may be less than the request count if the buffer fills before all entries are written.
+
 ## Detection Order
 
 Emulator forks check incoming packets in this order:
@@ -45,9 +47,9 @@ The `"EL"` magic is printable ASCII so it won't trigger the binary detection pat
 |----------|-------|-------|
 | Max entries per batch | 256 | More than any current profile needs |
 | Max bytes per entry | 4096 | Covers any single blob |
-| Response buffer | 16384 (16 KB) | Fits a full profile response |
+| Response buffer | 65000 (~64 KB) | Near UDP max. Covers large bytes blobs. |
 
-UDP fragmentation is handled transparently by the OS for packets up to ~16 KB on local WiFi.
+UDP fragmentation is handled transparently by the OS on loopback and local WiFi. The 65 KB response stays within the IPv4 UDP datagram limit (65507 bytes).
 
 ## Backwards Compatibility
 
@@ -69,13 +71,12 @@ if (len >= 4 && buf[0] == 0x45 && buf[1] == 0x4C) {
     if (count == 0 || count > 256) return;
     if (len < 4 + count * 8) return;
 
-    uint8_t response[16384];
-    int pos = 0;
+    uint8_t response[65000];
+    int pos = 4;
+    uint16_t actual = 0;
 
-    response[pos++] = 0x45;
-    response[pos++] = 0x4C;
-    response[pos++] = count & 0xFF;
-    response[pos++] = (count >> 8) & 0xFF;
+    response[0] = 0x45;
+    response[1] = 0x4C;
 
     for (int i = 0; i < count; i++) {
         int off = 4 + i * 8;
@@ -90,11 +91,18 @@ if (len >= 4 && buf[0] == 0x45 && buf[1] == 0x4C) {
             response[pos++] = (size >> 8) & 0xFF;
             memcpy(response + pos, ptr, size);
             pos += size;
+            actual++;
+        } else if (pos + 2 <= sizeof(response)) {
+            response[pos++] = 0;
+            response[pos++] = 0;
+            actual++;
         } else {
-            response[pos++] = 0;
-            response[pos++] = 0;
+            break;
         }
     }
+
+    response[2] = actual & 0xFF;
+    response[3] = (actual >> 8) & 0xFF;
 
     sendto(sock, response, pos, 0, client, client_len);
     return;
